@@ -1,0 +1,38 @@
+name: Varredura Diária de Corridas Kids DF/GO
+
+on:
+  schedule:
+    # Executa todos os dias às 10:00 UTC (07:00 Horário de Brasília)
+    - cron: '0 10 * * *'
+  workflow_dispatch: # Permite disparar manualmente pelo botão "Run workflow" no GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  scan-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do Repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar Dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Executar Varredura e Atualização
+        run: |
+          python monitor_corridas_kids.py
+
+      - name: Commit e Push das Atualizações
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html registro_corridas_db.json regulamentos/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(auto): atualização diária de corridas kids e regulamentos [skip ci]" && git push)

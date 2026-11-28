@@ -1,0 +1,14 @@
+# Logs
+*.log
+execucao.log
+
+# Temp / Installer scripts
+check_git.ps1
+setup_git.ps1
+install_git.bat
+check_winget_list.bat
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
