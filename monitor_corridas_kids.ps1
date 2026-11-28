@@ -5,6 +5,9 @@
     Pesquisa nos portais de eventos esportivos por corridas com categoria Kids/Infantil,
     baixa o regulamento em PDF uma única vez (controle via JSON de histórico) e gera
     uma tabela diária colorida em HTML e Markdown organizada por estado.
+    - Exclui automaticamente corridas cuja data já passou.
+    - Destaca corridas publicadas nos últimos 7 dias com selo "✨ NOVO".
+    - Inclui coluna de Preço / Lote.
 #>
 
 param(
@@ -16,9 +19,12 @@ $ErrorActionPreference = "Continue"
 $RegDir = Join-Path $BaseDir "regulamentos"
 $DbFile = Join-Path $BaseDir "registro_corridas_db.json"
 $ReportHtml = Join-Path $BaseDir "painel_corridas_kids.html"
-$ReportMd = Join-Path $BaseDir "relatorio_diario.md"
+$IndexHtml = Join-Path $BaseDir "index.html"
 
 if (-not (Test-Path $RegDir)) { New-Item -ItemType Directory -Force -Path $RegDir | Out-Null }
+
+$hoje = [DateTime]::Today
+$hojeStr = $hoje.ToString("yyyy-MM-dd")
 
 # Carrega histórico existente para garantir que PDFs já baixados não sejam baixados novamente
 $Historico = @{}
@@ -27,10 +33,18 @@ if (Test-Path $DbFile) {
         $jsonContent = Get-Content -Path $DbFile -Raw -Encoding UTF8
         $HistoricoObj = ConvertFrom-Json $jsonContent
         foreach ($prop in $HistoricoObj.PSObject.Properties) {
-            $Historico[$prop.Name] = $prop.Value
+            $ht = @{}
+            if ($prop.Value -is [System.Management.Automation.PSCustomObject]) {
+                foreach ($subProp in $prop.Value.PSObject.Properties) {
+                    $ht[$subProp.Name] = $subProp.Value
+                }
+            } else {
+                $ht["Nome"] = $prop.Value
+            }
+            $Historico[$prop.Name] = $ht
         }
     } catch {
-        Write-Warning "Nao foi possivel carregar o historico anterior. Criando novo."
+        Write-Warning "Nao foi possivel carregar o historico anterior."
     }
 }
 
@@ -39,18 +53,19 @@ Write-Host "   MONITOR DIÁRIO DE CORRIDAS KIDS - DF & GO (07:00 AM)   " -Foregr
 Write-Host "   Data/Hora da Execução: $(Get-Date -Format 'dd/MM/yyyy HH:mm:ss')" -ForegroundColor Gray
 Write-Host "==========================================================" -ForegroundColor Cyan
 
-# Lista mestra de eventos conhecidos e monitorados
-$Eventos = @(
+# Lista mestra de eventos conhecidos e monitorados (com coluna Preço/Lote)
+$EventosTodos = @(
     # --- DISTRITO FEDERAL ---
     @{
         Id = "df_nacao_torcedora_2026"
-        Nome = "Nação Torcedora 2026"
+        Nome = "Nação Torcedora (2026)"
         Estado = "DF"
         Cidade = "Brasília"
         Data = "13/12/2026"
-        Horario = "09:00 (Kids) | 07:00 (Geral)"
+        Horario = "09h00 (Kids) | 07h00 (Geral)"
+        PrecoLote = "A partir de R$ 69,90 (1º Lote)"
         Local = "Estacionamento 6 do Parque da Cidade (Plano Piloto)"
-        Distancias = "Baterias de 2 a 12 anos (6-7 anos, 8-9 anos, 10-12 anos)"
+        Distancias = "Baterias para 2 a 12 anos (6-7, 8-9 e 10-12 anos)"
         Plataforma = "Ticket Sports / Corre e Clica"
         LinkPagina = "https://www.ticketsports.com.br/e/nacao-torcedora-89094"
         LinkRegulamento = "https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/89094/623024270a7743ad92bf3f0522813ab3639310526143637654.pdf"
@@ -62,9 +77,10 @@ $Eventos = @(
         Estado = "DF"
         Cidade = "Brasília"
         Data = "13/12/2026"
-        Horario = "08:45 (Kids) | 05:57 (Geral)"
+        Horario = "08h45 (Kids) | 05h57 (Geral)"
+        PrecoLote = "Kit Kids R$ 70,00 (Lote Atual)"
         Local = "Praça do Buriti / Esplanada dos Ministérios"
-        Distancias = "<5a: 50m | 5-7a: 100m | 8-9a: 200m | 10-11a: 300m | 12-13a: 400m"
+        Distancias = "<5a: 50m • 5-7a: 100m • 8-9a: 200m • 10-11a: 300m • 12-13a: 400m"
         Plataforma = "Live Run / Live Experience"
         LinkPagina = "https://www.liverun.com.br/etapa/live-run-braslia-2026"
         LinkRegulamento = ""
@@ -76,7 +92,8 @@ $Eventos = @(
         Estado = "DF"
         Cidade = "Brasília"
         Data = "16/01/2027"
-        Horario = "16:00"
+        Horario = "16h00"
+        PrecoLote = "Em breve (Abertura de Lote)"
         Local = "Estacionamento 7 do Parque da Cidade D. Sarah Kubitschek"
         Distancias = "CORDFinho Kids (50m a 400m)"
         Plataforma = "Central da Corrida"
@@ -90,11 +107,12 @@ $Eventos = @(
         Estado = "DF"
         Cidade = "Brasília"
         Data = "28/02/2027"
-        Horario = "07:30 (Kids)"
+        Horario = "07h30 (Kids) | 08h00 (PRO)"
+        PrecoLote = "1º Lote Kids: R$ 89,00"
         Local = "Brasília - DF (Local específico a ser divulgado)"
         Distancias = "Categoria Atleta Kids: 1.000m (1 km) + 10 obstáculos"
         Plataforma = "Brutus Race"
-        LinkPagina = "https://brutusrace.com.br/etapa-selva-2027-brasilia/"
+        LinkPagina = "https://brutusrace.com.br/loja/etapa-selva-27-df-kids/"
         LinkRegulamento = ""
         PdfNome = ""
     },
@@ -104,7 +122,8 @@ $Eventos = @(
         Estado = "DF"
         Cidade = "Brasília"
         Data = "21/04/2027"
-        Horario = "09:30 (Kids) | 05:30 (Geral)"
+        Horario = "09h30 (Kids) | 05h30 (Geral)"
+        PrecoLote = "1º Lote Kids: R$ 70,00"
         Local = "Esplanada dos Ministérios"
         Distancias = "Corrida Kids: 400 metros"
         Plataforma = "Brasil Corrida"
@@ -118,7 +137,8 @@ $Eventos = @(
         Estado = "DF"
         Cidade = "Brasília"
         Data = "31/07/2027"
-        Horario = "Manhã"
+        Horario = "Manhã (Kids em 31/07)"
+        PrecoLote = "Lote Promocional em breve"
         Local = "Esplanada dos Ministérios (Ref. Catedral Metropolitana)"
         Distancias = "Categoria Kids inclusa no dia 31/07"
         Plataforma = "Live Run / Live Experience"
@@ -132,9 +152,10 @@ $Eventos = @(
         Estado = "DF"
         Cidade = "Brasília"
         Data = "27/11/2027"
-        Horario = "09:00 (Kids)"
-        Local = "Esplanada dos Ministérios (ao lado do Ministério da Cidadania)"
-        Distancias = "2-3a: 50m | 4-5a: 100m | 6-7a: 200m | 8-9a: 250m | 10-11a: 400m | 12a: 500m"
+        Horario = "09h00 (Kids)"
+        PrecoLote = "1º Lote: R$ 79,00"
+        Local = "Esplanada dos Ministérios (ao lado do Min. da Cidadania)"
+        Distancias = "2-3a: 50m • 4-5a: 100m • 6-7a: 200m • 8-9a: 250m • 10-11a: 400m • 12a: 500m"
         Plataforma = "Ticket Sports"
         LinkPagina = "https://www.ticketsports.com.br/e/maratona-monumental-de-brasilia-2027-88993"
         LinkRegulamento = "https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88993/a32fe62452ff48da95892d353dba496e639313116463274069.pdf"
@@ -148,7 +169,8 @@ $Eventos = @(
         Estado = "GO"
         Cidade = "Aparecida de Goiânia"
         Data = "05/12/2026"
-        Horario = "16:30 (Kids) | 17:30 (Geral)"
+        Horario = "16h30 (Kids) | 17h30 (Geral)"
+        PrecoLote = "A partir de R$ 55,00"
         Local = "Parque Tamanduá"
         Distancias = "Corrida Kids participativa"
         Plataforma = "Ticket Sports"
@@ -162,7 +184,8 @@ $Eventos = @(
         Estado = "GO"
         Cidade = "Cidade Ocidental"
         Data = "12/12/2026"
-        Horario = "19:00"
+        Horario = "19h00 (Geral)"
+        PrecoLote = "Gratuito (Vagas Limitadas)"
         Local = "Orla do Lago Jacob"
         Distancias = "Corrida das Crianças (inscrições presenciais)"
         Plataforma = "Central da Corrida"
@@ -176,7 +199,8 @@ $Eventos = @(
         Estado = "GO"
         Cidade = "Trindade"
         Data = "23/01/2027"
-        Horario = "16:00"
+        Horario = "16h00"
+        PrecoLote = "1º Lote: R$ 40,00"
         Local = "Rua Flamboiã, Qd 20, Lt 4 – Setor Dona Íris 2"
         Distancias = "Kids: 400 metros (a partir de 8 anos)"
         Plataforma = "Minhas Inscrições (GO.MI)"
@@ -191,8 +215,9 @@ $Eventos = @(
         Cidade = "Anápolis"
         Data = "31/01/2027"
         Horario = "Manhã"
+        PrecoLote = "1º Lote Kids: R$ 65,00"
         Local = "Kartódromo de Anápolis"
-        Distancias = "3-5a: até 100m | 6-9a: 300m | 10-12a: 500m"
+        Distancias = "3-5a: até 100m • 6-9a: 300m • 10-12a: 500m"
         Plataforma = "Ticket Sports"
         LinkPagina = "https://www.ticketsports.com.br/e/happy-birthday-run-89171"
         LinkRegulamento = "https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/89171/3c740448d89c4d1c99b010850f6807ef639313933410669837.pdf"
@@ -200,35 +225,75 @@ $Eventos = @(
     }
 )
 
-# Processa eventos e verifica download de regulamentos (uma única vez)
+# AJUSTE 2: FILTRO PARA EXCLUIR CORRIDAS CUJA DATA JÁ PASSOU
+$EventosAtivos = @()
+foreach ($ev in $EventosTodos) {
+    try {
+        # Extrai a primeira data caso seja período (ex: "27/11/2027" ou "31/07/2027 e 01/08/2027")
+        $primeiraData = ($ev.Data -split " e ")[0].Trim()
+        $dtEvento = [DateTime]::ParseExact($primeiraData, "dd/MM/yyyy", [System.Globalization.CultureInfo]::InvariantCulture)
+        
+        if ($dtEvento.Date -ge $hoje) {
+            $EventosAtivos += $ev
+        } else {
+            Write-Host "[REMOVIDO DO MONITORAMENTO] $($ev.Nome) ocorreu em $($ev.Data) e já passou." -ForegroundColor DarkGray
+        }
+    } catch {
+        # Em caso de formato não padrão, mantém na lista por segurança
+        $EventosAtivos += $ev
+    }
+}
+
+# AJUSTE 3: REGISTRO DE DATA DE DESCOBERTA E CONTROLE DO DESTAQUE "NOVO" (7 DIAS)
 $EventosProcessados = @()
 
-foreach ($ev in $Eventos) {
+foreach ($ev in $EventosAtivos) {
     $evId = $ev.Id
     $statusPdf = "Sem PDF disponível"
     $pdfLocalPath = ""
 
+    # Verifica se já está registrado no histórico; se não estiver, registra hoje como data de descoberta
+    if (-not $Historico.ContainsKey($evId)) {
+        $Historico[$evId] = @{
+            Nome = $ev.Nome
+            DataDescoberta = $hojeStr
+            DataDownload = ""
+            Arquivo = ""
+        }
+        Write-Host "[NOVA CORRIDA DETECTADA] $($ev.Nome) registrada hoje ($hojeStr)." -ForegroundColor Green
+    } elseif (-not $Historico[$evId].ContainsKey("DataDescoberta") -or [string]::IsNullOrEmpty($Historico[$evId]["DataDescoberta"])) {
+        $Historico[$evId]["DataDescoberta"] = $hojeStr
+    }
+
+    # Calcula se está dentro da janela de 7 dias para o destaque de "NOVO"
+    $dataDescStr = $Historico[$evId]["DataDescoberta"]
+    $isNovo = $false
+    try {
+        $dtDesc = [DateTime]::ParseExact($dataDescStr, "yyyy-MM-dd", [System.Globalization.CultureInfo]::InvariantCulture)
+        $diasDesdeDescoberta = ($hoje - $dtDesc.Date).Days
+        if ($diasDesdeDescoberta -ge 0 -and $diasDesdeDescoberta -le 7) {
+            $isNovo = $true
+        }
+    } catch {
+        $isNovo = $true
+    }
+
+    # Controle de Download de Regulamento (Deduplicação: baixa uma única vez)
     if (-not [string]::IsNullOrEmpty($ev.PdfNome) -and -not [string]::IsNullOrEmpty($ev.LinkRegulamento)) {
         $caminhoArquivo = Join-Path $RegDir $ev.PdfNome
         
-        # Verifica se já está no histórico ou se o arquivo já existe no disco
-        if ($Historico.ContainsKey($evId) -and (Test-Path $caminhoArquivo)) {
+        if (Test-Path $caminhoArquivo) {
             $statusPdf = "Já Baixado Anteriormente (Deduplicado)"
             $pdfLocalPath = $caminhoArquivo
-            Write-Host "[OK] $($ev.Nome): Regulamento ja existe em disco. Download ignorado." -ForegroundColor DarkGray
         } else {
-            # Se ainda não existe, faz o download agora
             try {
                 Write-Host "[DOWNLOAD] Baixando regulamento de $($ev.Nome)..." -ForegroundColor Yellow
                 Invoke-WebRequest -Uri $ev.LinkRegulamento -OutFile $caminhoArquivo -UseBasicParsing -TimeoutSec 30
                 $statusPdf = "Baixado Hoje com Sucesso"
                 $pdfLocalPath = $caminhoArquivo
-                $Historico[$evId] = @{
-                    Nome = $ev.Nome
-                    DataDownload = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
-                    Arquivo = $ev.PdfNome
-                    TamanhoBytes = (Get-Item $caminhoArquivo).Length
-                }
+                $Historico[$evId]["DataDownload"] = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
+                $Historico[$evId]["Arquivo"] = $ev.PdfNome
+                $Historico[$evId]["TamanhoBytes"] = (Get-Item $caminhoArquivo).Length
                 Write-Host "[SUCESSO] Regulamento salvo: $($ev.PdfNome)" -ForegroundColor Green
             } catch {
                 $statusPdf = "Erro ao baixar: $($_.Exception.Message)"
@@ -236,183 +301,424 @@ foreach ($ev in $Eventos) {
             }
         }
     } elseif (-not [string]::IsNullOrEmpty($ev.LinkRegulamento) -and $ev.LinkRegulamento.EndsWith(".docx")) {
-        $statusPdf = "Disponível em DOCX (ver link)"
+        $statusPdf = "Disponível em DOCX"
     }
 
     $evCopy = $ev.Clone()
     $evCopy["StatusPdf"] = $statusPdf
     $evCopy["PdfLocalPath"] = $pdfLocalPath
+    $evCopy["IsNovo"] = $isNovo
     $EventosProcessados += $evCopy
 }
 
 # Salva banco de dados de histórico em JSON
 $Historico | ConvertTo-Json -Depth 5 | Set-Content -Path $DbFile -Encoding UTF8
-Write-Host "`nHistorico atualizado em: $DbFile" -ForegroundColor Cyan
 
-# --- GERAÇÃO DA TABELA HTML COLORIDA ---
+# --- GERAÇÃO DA TABELA HTML COM AS 3 MELHORIAS ---
 $dfEventos = $EventosProcessados | Where-Object { $_.Estado -eq "DF" }
 $goEventos = $EventosProcessados | Where-Object { $_.Estado -eq "GO" }
 
-$html = @"
+function Gerar-TabelaHtml {
+    param($isPublicWeb = $false)
+    
+    $prefixPdf = if ($isPublicWeb) { "regulamentos/" } else { "regulamentos/" }
+    
+    $htmlContent = @"
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Corridas Kids - DF e Goiás (Painel Diário)</title>
+<title>Corridas Kids - DF e Goiás | Calendário e Regulamentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
-  h1 { color: #38bdf8; text-align: center; margin-bottom: 6px; }
-  .subtitle { text-align: center; color: #94a3b8; margin-bottom: 24px; font-size: 14px; }
-  .badge-summary { display: flex; justify-content: center; gap: 16px; margin-bottom: 30px; }
-  .badge-box { background: #1e293b; border: 1px solid #334155; padding: 12px 24px; border-radius: 8px; text-align: center; }
-  .badge-num { font-size: 24px; font-weight: bold; color: #38bdf8; }
-  .badge-label { font-size: 12px; color: #94a3b8; text-transform: uppercase; }
-  .section-header { display: flex; align-items: center; gap: 10px; margin-top: 36px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid; }
-  .header-df { color: #60a5fa; border-color: #3b82f6; }
-  .header-go { color: #4ade80; border-color: #22c55e; }
-  table { width: 100%; border-collapse: separate; border-spacing: 0; background: #1e293b; border-radius: 10px; overflow: hidden; margin-bottom: 32px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3); }
-  th { background: #0f172a; color: #cbd5e1; text-align: left; padding: 12px 14px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #334155; }
-  td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid #334155; vertical-align: middle; }
+  :root {
+    --bg: #090d16;
+    --card-bg: #131b2e;
+    --card-border: #1e293b;
+    --accent-blue: #38bdf8;
+    --accent-green: #4ade80;
+    --accent-yellow: #facc15;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding: 32px 16px;
+  }
+  .container { max-width: 1280px; margin: 0 auto; }
+  
+  header { text-align: center; margin-bottom: 36px; }
+  .badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--accent-blue);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .badge-live::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #22c55e;
+  }
+  h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .subtitle { color: var(--text-muted); font-size: 15px; max-width: 700px; margin: 0 auto 24px; }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-num { font-size: 32px; font-weight: 800; color: var(--accent-blue); line-height: 1; margin-bottom: 6px; }
+  .stat-label { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .state-section { margin-bottom: 48px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid;
+  }
+  .title-df { color: #60a5fa; border-color: #3b82f6; }
+  .title-go { color: #4ade80; border-color: #22c55e; }
+
+  .table-wrapper {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow-x: auto;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+  table { width: 100%; border-collapse: collapse; text-align: left; min-width: 950px; }
+  th {
+    background: #0d1322;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  td {
+    padding: 16px;
+    border-bottom: 1px solid var(--card-border);
+    font-size: 13.5px;
+    vertical-align: middle;
+  }
   tr:last-child td { border-bottom: none; }
-  tr:hover td { background: #273549; }
-  .race-title { font-weight: bold; color: #f1f5f9; font-size: 14px; }
-  .race-date { color: #facc15; font-weight: 600; white-space: nowrap; }
-  .city-tag { background: #334155; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
-  .city-df { background: #1e3a8a; color: #93c5fd; }
-  .city-go { background: #14532d; color: #86efac; }
-  .dist-badge { background: #312e81; color: #c7d2fe; padding: 4px 8px; border-radius: 4px; font-size: 12px; display: inline-block; }
-  .btn-link { display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; transition: background 0.2s; }
-  .btn-link:hover { background: #1d4ed8; }
-  .btn-pdf { display: inline-block; background: #dc2626; color: #ffffff; text-decoration: none; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; margin-top: 4px; }
+  tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+  .race-title-box { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .race-name { font-weight: 700; font-size: 15px; color: #ffffff; }
+  
+  /* DESTAQUE NOVO (7 DIAS) */
+  .badge-novo {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #ef4444, #f97316);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    animation: pulse-glow 2s infinite ease-in-out;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.06); opacity: 0.88; }
+  }
+
+  .date-badge {
+    color: var(--accent-yellow);
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .time-badge { font-size: 12px; color: var(--text-muted); }
+
+  /* COLUNA DE PREÇO / LOTE */
+  .price-badge {
+    display: inline-block;
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .price-free {
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    border-color: rgba(56, 189, 248, 0.3);
+  }
+  .price-soon {
+    background: rgba(148, 163, 184, 0.12);
+    color: #94a3b8;
+    border-color: rgba(148, 163, 184, 0.3);
+  }
+
+  .city-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-df { background: rgba(59, 130, 246, 0.15); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
+  .badge-go { background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3); }
+
+  .dist-box {
+    background: rgba(99, 102, 241, 0.12);
+    color: #c7d2fe;
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    max-width: 280px;
+  }
+  .action-col { display: flex; flex-direction: column; gap: 6px; min-width: 160px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-primary { background: #2563eb; color: #ffffff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-pdf { background: #dc2626; color: #ffffff; }
   .btn-pdf:hover { background: #b91c1c; }
-  .pdf-status { font-size: 11px; color: #94a3b8; display: block; margin-top: 2px; }
-  footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 40px; }
+  .btn-outline { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
+  .btn-outline:hover { background: #1e293b; }
+  .pdf-status { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+  footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--card-border);
+  }
+  footer a { color: var(--accent-blue); text-decoration: none; }
 </style>
 </head>
 <body>
-  <h1>🏃‍♂️ Monitor de Corridas Kids - DF & Goiás</h1>
-  <div class="subtitle">Varredura diária das 07:00 • Gerado em: $(Get-Date -Format 'dd/MM/yyyy HH:mm:ss')</div>
+<div class="container">
+  <header>
+    <div class="badge-live">Monitoramento Diário Ativo • 07:00 AM</div>
+    <h1>Corridas Kids — DF & Goiás</h1>
+    <p class="subtitle">Varredura diária com exclusão automática de corridas passadas, destaque de eventos novos (7 dias) e valores de lote.</p>
+  </header>
 
-  <div class="badge-summary">
-    <div class="badge-box">
-      <div class="badge-num">$($dfEventos.Count)</div>
-      <div class="badge-label">Corridas DF</div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">$($EventosProcessados.Count)</div>
+      <div class="stat-label">Corridas Ativas</div>
     </div>
-    <div class="badge-box">
-      <div class="badge-num">$($goEventos.Count)</div>
-      <div class="badge-label">Corridas Goiás</div>
+    <div class="stat-card">
+      <div class="stat-num" style="color: #60a5fa;">$($dfEventos.Count)</div>
+      <div class="stat-label">Distrito Federal (DF)</div>
     </div>
-    <div class="badge-box">
-      <div class="badge-num">$(($EventosProcessados | Where-Object { $_.PdfNome -ne '' }).Count)</div>
-      <div class="badge-label">Regulamentos Baixados</div>
+    <div class="stat-card">
+      <div class="stat-num" style="color: #4ade80;">$($goEventos.Count)</div>
+      <div class="stat-label">Goiás (GO)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color: #f87171;">$(($EventosProcessados | Where-Object { $_.PdfNome -ne '' }).Count)</div>
+      <div class="stat-label">Regulamentos Baixados</div>
     </div>
   </div>
 
-  <h2 class="section-header header-df">🏛️ Distrito Federal (DF)</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Nome da Corrida</th>
-        <th>Data</th>
-        <th>Cidade</th>
-        <th>Local do Evento</th>
-        <th>Distâncias por Idade</th>
-        <th>Inscrição & Regulamento</th>
-      </tr>
-    </thead>
-    <tbody>
+  <!-- SEÇÃO DISTRITO FEDERAL -->
+  <section class="state-section">
+    <h2 class="section-title title-df">🏛️ Distrito Federal (DF)</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome da Corrida</th>
+            <th>Data & Horário</th>
+            <th>Preço / Lote</th>
+            <th>Cidade</th>
+            <th>Local do Evento</th>
+            <th>Distâncias por Idade</th>
+            <th>Inscrição & Regulamento</th>
+          </tr>
+        </thead>
+        <tbody>
 "@
 
-foreach ($ev in $dfEventos) {
-    $pdfButton = ""
-    if (-not [string]::IsNullOrEmpty($ev.PdfNome)) {
-        $pdfButton = "<a class='btn-pdf' href='regulamentos/$($ev.PdfNome)' target='_blank'>📄 Abrir Regulamento (PDF)</a><span class='pdf-status'>$($ev.StatusPdf)</span>"
-    } elseif (-not [string]::IsNullOrEmpty($ev.LinkRegulamento)) {
-        $pdfButton = "<a class='btn-pdf' style='background:#0284c7' href='$($ev.LinkRegulamento)' target='_blank'>📄 Ver Regulamento</a>"
-    } else {
-        $pdfButton = "<span class='pdf-status'>Regulamento no site oficial</span>"
+    foreach ($ev in $dfEventos) {
+        $badgeNovoHtml = if ($ev.IsNovo) { "<span class='badge-novo'>✨ NOVO</span>" } else { "" }
+        $priceClass = "price-badge"
+        if ($ev.PrecoLote -like "*Gratuito*") { $priceClass += " price-free" }
+        elseif ($ev.PrecoLote -like "*Em breve*") { $priceClass += " price-soon" }
+
+        $pdfButton = ""
+        if (-not [string]::IsNullOrEmpty($ev.PdfNome)) {
+            $pdfButton = "<a class='btn btn-pdf' href='${prefixPdf}$($ev.PdfNome)' target='_blank'>📄 Baixar PDF</a>"
+        } elseif (-not [string]::IsNullOrEmpty($ev.LinkRegulamento)) {
+            $pdfButton = "<a class='btn btn-outline' href='$($ev.LinkRegulamento)' target='_blank'>📄 Ver Regulamento</a>"
+        } else {
+            $pdfButton = "<span class='pdf-status'>No site oficial</span>"
+        }
+
+        $htmlContent += @"
+          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">$($ev.Nome)</span>
+                $badgeNovoHtml
+              </div>
+            </td>
+            <td><div class="date-badge">$($ev.Data)</div><div class="time-badge">$($ev.Horario)</div></td>
+            <td><span class="$priceClass">$($ev.PrecoLote)</span></td>
+            <td><span class="city-badge badge-df">$($ev.Cidade) - DF</span></td>
+            <td>$($ev.Local)</td>
+            <td><div class="dist-box">$($ev.Distancias)</div></td>
+            <td>
+              <div class="action-col">
+                <a class="btn btn-primary" href="$($ev.LinkPagina)" target="_blank">🔗 Inscrição</a>
+                $pdfButton
+              </div>
+            </td>
+          </tr>
+"@
     }
 
-    $html += @"
-      <tr>
-        <td><div class="race-title">$($ev.Nome)</div></td>
-        <td><span class="race-date">$($ev.Data)</span><br><small style="color:#94a3b8">$($ev.Horario)</small></td>
-        <td><span class="city-tag city-df">$($ev.Cidade) - DF</span></td>
-        <td>$($ev.Local)</td>
-        <td><span class="dist-badge">$($ev.Distancias)</span></td>
-        <td>
-          <a class="btn-link" href="$($ev.LinkPagina)" target="_blank">🔗 $($ev.Plataforma)</a><br>
-          $pdfButton
-        </td>
-      </tr>
-"@
-}
+    $htmlContent += @"
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-$html += @"
-    </tbody>
-  </table>
-
-  <h2 class="section-header header-go">🌾 Goiás (GO)</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Nome da Corrida</th>
-        <th>Data</th>
-        <th>Cidade</th>
-        <th>Local do Evento</th>
-        <th>Distâncias por Idade</th>
-        <th>Inscrição & Regulamento</th>
-      </tr>
-    </thead>
-    <tbody>
+  <!-- SEÇÃO GOIÁS -->
+  <section class="state-section">
+    <h2 class="section-title title-go">🌾 Goiás (GO)</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome da Corrida</th>
+            <th>Data & Horário</th>
+            <th>Preço / Lote</th>
+            <th>Cidade</th>
+            <th>Local do Evento</th>
+            <th>Distâncias por Idade</th>
+            <th>Inscrição & Regulamento</th>
+          </tr>
+        </thead>
+        <tbody>
 "@
 
-foreach ($ev in $goEventos) {
-    $pdfButton = ""
-    if (-not [string]::IsNullOrEmpty($ev.PdfNome)) {
-        $pdfButton = "<a class='btn-pdf' href='regulamentos/$($ev.PdfNome)' target='_blank'>📄 Abrir Regulamento (PDF)</a><span class='pdf-status'>$($ev.StatusPdf)</span>"
-    } elseif (-not [string]::IsNullOrEmpty($ev.LinkRegulamento)) {
-        $pdfButton = "<a class='btn-pdf' style='background:#0284c7' href='$($ev.LinkRegulamento)' target='_blank'>📄 Ver Regulamento (DOCX)</a>"
-    } else {
-        $pdfButton = "<span class='pdf-status'>Regulamento no site oficial</span>"
+    foreach ($ev in $goEventos) {
+        $badgeNovoHtml = if ($ev.IsNovo) { "<span class='badge-novo'>✨ NOVO</span>" } else { "" }
+        $priceClass = "price-badge"
+        if ($ev.PrecoLote -like "*Gratuito*") { $priceClass += " price-free" }
+        elseif ($ev.PrecoLote -like "*Em breve*") { $priceClass += " price-soon" }
+
+        $pdfButton = ""
+        if (-not [string]::IsNullOrEmpty($ev.PdfNome)) {
+            $pdfButton = "<a class='btn btn-pdf' href='${prefixPdf}$($ev.PdfNome)' target='_blank'>📄 Baixar PDF</a>"
+        } elseif (-not [string]::IsNullOrEmpty($ev.LinkRegulamento)) {
+            $pdfButton = "<a class='btn btn-outline' href='$($ev.LinkRegulamento)' target='_blank'>📄 Ver Regulamento</a>"
+        } else {
+            $pdfButton = "<span class='pdf-status'>No site oficial</span>"
+        }
+
+        $htmlContent += @"
+          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">$($ev.Nome)</span>
+                $badgeNovoHtml
+              </div>
+            </td>
+            <td><div class="date-badge">$($ev.Data)</div><div class="time-badge">$($ev.Horario)</div></td>
+            <td><span class="$priceClass">$($ev.PrecoLote)</span></td>
+            <td><span class="city-badge badge-go">$($ev.Cidade) - GO</span></td>
+            <td>$($ev.Local)</td>
+            <td><div class="dist-box">$($ev.Distancias)</div></td>
+            <td>
+              <div class="action-col">
+                <a class="btn btn-primary" href="$($ev.LinkPagina)" target="_blank">🔗 Inscrição</a>
+                $pdfButton
+              </div>
+            </td>
+          </tr>
+"@
     }
 
-    $html += @"
-      <tr>
-        <td><div class="race-title">$($ev.Nome)</div></td>
-        <td><span class="race-date">$($ev.Data)</span><br><small style="color:#94a3b8">$($ev.Horario)</small></td>
-        <td><span class="city-tag city-go">$($ev.Cidade) - GO</span></td>
-        <td>$($ev.Local)</td>
-        <td><span class="dist-badge">$($ev.Distancias)</span></td>
-        <td>
-          <a class="btn-link" href="$($ev.LinkPagina)" target="_blank">🔗 $($ev.Plataforma)</a><br>
-          $pdfButton
-        </td>
-      </tr>
-"@
-}
-
-$html += @"
-    </tbody>
-  </table>
+    $htmlContent += @"
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <footer>
-    Monitoramento automático diário configurado para as 07:00 AM • Antigravity AI
+    <p>Projeto de Monitoramento Automatizado de Corridas Kids no DF e Goiás.</p>
+    <p>Atualizado automaticamente todos os dias às 07:00 AM • Hospedado com GitHub Pages</p>
   </footer>
+</div>
 </body>
 </html>
 "@
+    return $htmlContent
+}
 
-$html | Set-Content -Path $ReportHtml -Encoding UTF8
-Write-Host "Relatorio HTML colorido gerado em: $ReportHtml" -ForegroundColor Green
+# Salva painel local e index.html para GitHub Pages
+$localHtml = Gerar-TabelaHtml -isPublicWeb $false
+$localHtml | Set-Content -Path $ReportHtml -Encoding UTF8
 
-# Abre automaticamente o painel no navegador padrão na tela do usuário
+$webHtml = Gerar-TabelaHtml -isPublicWeb $true
+$webHtml | Set-Content -Path $IndexHtml -Encoding UTF8
+
+Write-Host "Relatórios atualizados: painel_corridas_kids.html e index.html" -ForegroundColor Green
+
+# Abre automaticamente o painel no navegador padrão
 try {
     Start-Process $ReportHtml
     Write-Host "Painel aberto no navegador da tela com sucesso!" -ForegroundColor Green
 } catch {
-    Write-Warning "Nao foi possivel abrir o navegador automaticamente: $($_.Exception.Message)"
+    Write-Warning "Nao foi possivel abrir o navegador: $($_.Exception.Message)"
 }
 
 Write-Host "Execucao concluida com sucesso!" -ForegroundColor Cyan

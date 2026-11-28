@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -26,7 +26,7 @@
     line-height: 1.5;
     padding: 32px 16px;
   }
-  .container { max-width: 1200px; margin: 0 auto; }
+  .container { max-width: 1280px; margin: 0 auto; }
   
   header { text-align: center; margin-bottom: 36px; }
   .badge-live {
@@ -51,7 +51,7 @@
     box-shadow: 0 0 10px #22c55e;
   }
   h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 8px; }
-  .subtitle { color: var(--text-muted); font-size: 15px; max-width: 650px; margin: 0 auto 24px; }
+  .subtitle { color: var(--text-muted); font-size: 15px; max-width: 700px; margin: 0 auto 24px; }
   
   .stats-grid {
     display: grid;
@@ -90,7 +90,7 @@
     overflow-x: auto;
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
   }
-  table { width: 100%; border-collapse: collapse; text-align: left; min-width: 800px; }
+  table { width: 100%; border-collapse: collapse; text-align: left; min-width: 950px; }
   th {
     background: #0d1322;
     color: var(--text-muted);
@@ -98,19 +98,40 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.75px;
-    padding: 14px 18px;
+    padding: 14px 16px;
     border-bottom: 1px solid var(--card-border);
   }
   td {
-    padding: 16px 18px;
+    padding: 16px;
     border-bottom: 1px solid var(--card-border);
-    font-size: 14px;
+    font-size: 13.5px;
     vertical-align: middle;
   }
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: rgba(255, 255, 255, 0.02); }
 
+  .race-title-box { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
   .race-name { font-weight: 700; font-size: 15px; color: #ffffff; }
+  
+  /* DESTAQUE NOVO (7 DIAS) */
+  .badge-novo {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #ef4444, #f97316);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    animation: pulse-glow 2s infinite ease-in-out;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.06); opacity: 0.88; }
+  }
+
   .date-badge {
     color: var(--accent-yellow);
     font-weight: 700;
@@ -118,6 +139,30 @@
     white-space: nowrap;
   }
   .time-badge { font-size: 12px; color: var(--text-muted); }
+
+  /* COLUNA DE PREÇO / LOTE */
+  .price-badge {
+    display: inline-block;
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .price-free {
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    border-color: rgba(56, 189, 248, 0.3);
+  }
+  .price-soon {
+    background: rgba(148, 163, 184, 0.12);
+    color: #94a3b8;
+    border-color: rgba(148, 163, 184, 0.3);
+  }
+
   .city-badge {
     display: inline-block;
     padding: 4px 10px;
@@ -135,15 +180,15 @@
     padding: 6px 10px;
     border-radius: 8px;
     font-size: 12.5px;
-    max-width: 300px;
+    max-width: 280px;
   }
-  .action-col { display: flex; flex-direction: column; gap: 6px; min-width: 170px; }
+  .action-col { display: flex; flex-direction: column; gap: 6px; min-width: 160px; }
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 8px 14px;
+    padding: 8px 12px;
     border-radius: 8px;
     font-size: 12px;
     font-weight: 600;
@@ -174,25 +219,25 @@
   <header>
     <div class="badge-live">Monitoramento Diário Ativo • 07:00 AM</div>
     <h1>Corridas Kids — DF & Goiás</h1>
-    <p class="subtitle">Varredura automática em 16 plataformas de corrida. Calendário atualizado de corridas infantis e categorias kids com regulamentos em PDF para download direto.</p>
+    <p class="subtitle">Varredura diária com exclusão automática de corridas passadas, destaque de eventos novos (7 dias) e valores de lote.</p>
   </header>
 
   <div class="stats-grid">
     <div class="stat-card">
-      <div class="stat-num" id="count-total">11</div>
-      <div class="stat-label">Corridas Encontradas</div>
+      <div class="stat-num">11</div>
+      <div class="stat-label">Corridas Ativas</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num" id="count-df" style="color: #60a5fa;">7</div>
+      <div class="stat-num" style="color: #60a5fa;">7</div>
       <div class="stat-label">Distrito Federal (DF)</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num" id="count-go" style="color: #4ade80;">4</div>
+      <div class="stat-num" style="color: #4ade80;">4</div>
       <div class="stat-label">Goiás (GO)</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num" id="count-pdf" style="color: #f87171;">4</div>
-      <div class="stat-label">Regulamentos em PDF</div>
+      <div class="stat-num" style="color: #f87171;">4</div>
+      <div class="stat-label">Regulamentos Baixados</div>
     </div>
   </div>
 
@@ -205,105 +250,140 @@
           <tr>
             <th>Nome da Corrida</th>
             <th>Data & Horário</th>
+            <th>Preço / Lote</th>
             <th>Cidade</th>
             <th>Local do Evento</th>
             <th>Distâncias por Idade</th>
             <th>Inscrição & Regulamento</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td><div class="race-name">Nação Torcedora (2026)</div></td>
+        <tbody>          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">Nação Torcedora (2026)</span>
+                <span class='badge-novo'>✨ NOVO</span>
+              </div>
+            </td>
             <td><div class="date-badge">13/12/2026</div><div class="time-badge">09h00 (Kids) | 07h00 (Geral)</div></td>
+            <td><span class="price-badge">A partir de R$ 69,90 (1º Lote)</span></td>
             <td><span class="city-badge badge-df">Brasília - DF</span></td>
             <td>Estacionamento 6 do Parque da Cidade (Plano Piloto)</td>
-            <td><div class="dist-box">Baterias para <strong>2 a 12 anos</strong> (faixas 6-7, 8-9 e 10-12 anos)</div></td>
+            <td><div class="dist-box">Baterias para 2 a 12 anos (6-7, 8-9 e 10-12 anos)</div></td>
             <td>
               <div class="action-col">
-                <a class="btn btn-primary" href="https://www.ticketsports.com.br/e/nacao-torcedora-89094" target="_blank">🔗 Ticket Sports</a>
-                <a class="btn btn-pdf" href="regulamentos/Regulamento_Nacao_Torcedora_2026_DF.pdf" target="_blank">📄 Baixar PDF</a>
+                <a class="btn btn-primary" href="https://www.ticketsports.com.br/e/nacao-torcedora-89094" target="_blank">🔗 Inscrição</a>
+                <a class='btn btn-pdf' href='regulamentos/Regulamento_Nacao_Torcedora_2026_DF.pdf' target='_blank'>📄 Baixar PDF</a>
               </div>
             </td>
-          </tr>
-          <tr>
-            <td><div class="race-name">LIVE! RUN XP - Brasília 2026</div></td>
+          </tr>          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">LIVE! RUN XP - Brasília 2026</span>
+                <span class='badge-novo'>✨ NOVO</span>
+              </div>
+            </td>
             <td><div class="date-badge">13/12/2026</div><div class="time-badge">08h45 (Kids) | 05h57 (Geral)</div></td>
+            <td><span class="price-badge">Kit Kids R$ 70,00 (Lote Atual)</span></td>
             <td><span class="city-badge badge-df">Brasília - DF</span></td>
             <td>Praça do Buriti / Esplanada dos Ministérios</td>
-            <td><div class="dist-box">&lt;5a: 50m • 5-7a: 100m • 8-9a: 200m • 10-11a: 300m • 12-13a: 400m</div></td>
+            <td><div class="dist-box"><5a: 50m • 5-7a: 100m • 8-9a: 200m • 10-11a: 300m • 12-13a: 400m</div></td>
             <td>
               <div class="action-col">
-                <a class="btn btn-primary" href="https://www.liverun.com.br/etapa/live-run-braslia-2026" target="_blank">🔗 Live Run</a>
-                <span class="pdf-status">Regulamento em texto no site</span>
+                <a class="btn btn-primary" href="https://www.liverun.com.br/etapa/live-run-braslia-2026" target="_blank">🔗 Inscrição</a>
+                <span class='pdf-status'>No site oficial</span>
               </div>
             </td>
-          </tr>
-          <tr>
-            <td><div class="race-name">28ª Festa do Corredor</div></td>
+          </tr>          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">28ª Festa do Corredor</span>
+                <span class='badge-novo'>✨ NOVO</span>
+              </div>
+            </td>
             <td><div class="date-badge">16/01/2027</div><div class="time-badge">16h00</div></td>
+            <td><span class="price-badge price-soon">Em breve (Abertura de Lote)</span></td>
             <td><span class="city-badge badge-df">Brasília - DF</span></td>
             <td>Estacionamento 7 do Parque da Cidade D. Sarah Kubitschek</td>
-            <td><div class="dist-box">CORDFinho Kids: <strong>50 m a 400 m</strong></div></td>
+            <td><div class="dist-box">CORDFinho Kids (50m a 400m)</div></td>
             <td>
               <div class="action-col">
-                <a class="btn btn-primary" href="https://centraldacorrida.com.br/evento/28%C2%AA-festa-do-corredor" target="_blank">🔗 Central da Corrida</a>
-                <span class="pdf-status">Divulgação em breve</span>
+                <a class="btn btn-primary" href="https://centraldacorrida.com.br/evento/28%C2%AA-festa-do-corredor" target="_blank">🔗 Inscrição</a>
+                <span class='pdf-status'>No site oficial</span>
               </div>
             </td>
-          </tr>
-          <tr>
-            <td><div class="race-name">Brutus Race - Etapa Selva 2027 Brasília</div></td>
-            <td><div class="date-badge">28/02/2027</div><div class="time-badge">07h30 (Kids)</div></td>
+          </tr>          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">Brutus Race - Etapa Selva 2027 Brasília</span>
+                <span class='badge-novo'>✨ NOVO</span>
+              </div>
+            </td>
+            <td><div class="date-badge">28/02/2027</div><div class="time-badge">07h30 (Kids) | 08h00 (PRO)</div></td>
+            <td><span class="price-badge">1º Lote Kids: R$ 89,00</span></td>
             <td><span class="city-badge badge-df">Brasília - DF</span></td>
-            <td>Brasília - DF (local a ser divulgado)</td>
-            <td><div class="dist-box">Categoria Atleta Kids: <strong>1.000 m (1 km) + 10 obstáculos</strong></div></td>
+            <td>Brasília - DF (Local específico a ser divulgado)</td>
+            <td><div class="dist-box">Categoria Atleta Kids: 1.000m (1 km) + 10 obstáculos</div></td>
             <td>
               <div class="action-col">
-                <a class="btn btn-primary" href="https://brutusrace.com.br/loja/etapa-selva-27-df-kids/" target="_blank">🔗 Inscrição Brutus</a>
-                <a class="btn btn-outline" href="https://brutusrace.com.br/regulamento/" target="_blank">📄 Ver Regras</a>
+                <a class="btn btn-primary" href="https://brutusrace.com.br/loja/etapa-selva-27-df-kids/" target="_blank">🔗 Inscrição</a>
+                <span class='pdf-status'>No site oficial</span>
               </div>
             </td>
-          </tr>
-          <tr>
-            <td><div class="race-name">Maratona Brasília 2027</div></td>
-            <td><div class="date-badge">21/04/2027</div><div class="time-badge">09h30 (Kids) | 05h30 (Adulto)</div></td>
+          </tr>          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">Maratona Brasília 2027</span>
+                <span class='badge-novo'>✨ NOVO</span>
+              </div>
+            </td>
+            <td><div class="date-badge">21/04/2027</div><div class="time-badge">09h30 (Kids) | 05h30 (Geral)</div></td>
+            <td><span class="price-badge">1º Lote Kids: R$ 70,00</span></td>
             <td><span class="city-badge badge-df">Brasília - DF</span></td>
-            <td>Esplanada dos Ministérios, Brasília/DF</td>
-            <td><div class="dist-box">Corrida Kids: <strong>400 metros</strong></div></td>
+            <td>Esplanada dos Ministérios</td>
+            <td><div class="dist-box">Corrida Kids: 400 metros</div></td>
             <td>
               <div class="action-col">
-                <a class="btn btn-primary" href="https://brasilcorrida.com.br/#/evento/maratona-brasilia-2027" target="_blank">🔗 Brasil Corrida</a>
-                <a class="btn btn-pdf" href="regulamentos/Regulamento_Maratona_Brasilia_2027_DF.pdf" target="_blank">📄 Baixar PDF</a>
+                <a class="btn btn-primary" href="https://brasilcorrida.com.br/#/evento/maratona-brasilia-2027" target="_blank">🔗 Inscrição</a>
+                <a class='btn btn-pdf' href='regulamentos/Regulamento_Maratona_Brasilia_2027_DF.pdf' target='_blank'>📄 Baixar PDF</a>
               </div>
             </td>
-          </tr>
-          <tr>
-            <td><div class="race-name">LIVE! 42K 2027 - Brasília</div></td>
+          </tr>          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">LIVE! 42K 2027 - Brasília</span>
+                <span class='badge-novo'>✨ NOVO</span>
+              </div>
+            </td>
             <td><div class="date-badge">31/07/2027</div><div class="time-badge">Manhã (Kids em 31/07)</div></td>
+            <td><span class="price-badge price-soon">Lote Promocional em breve</span></td>
             <td><span class="city-badge badge-df">Brasília - DF</span></td>
-            <td>Esplanada dos Ministérios (Ref. Catedral)</td>
+            <td>Esplanada dos Ministérios (Ref. Catedral Metropolitana)</td>
             <td><div class="dist-box">Categoria Kids inclusa no dia 31/07</div></td>
             <td>
               <div class="action-col">
-                <a class="btn btn-primary" href="https://www.liverun.com.br/etapa/live42k-2027" target="_blank">🔗 Live Run</a>
-                <span class="pdf-status">Regulamento em texto no site</span>
+                <a class="btn btn-primary" href="https://www.liverun.com.br/etapa/live42k-2027" target="_blank">🔗 Inscrição</a>
+                <span class='pdf-status'>No site oficial</span>
               </div>
             </td>
-          </tr>
-          <tr>
-            <td><div class="race-name">Maratona Monumental 2027 (Kids Run)</div></td>
+          </tr>          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">Maratona Monumental 2027 (Monumental Kids Run)</span>
+                <span class='badge-novo'>✨ NOVO</span>
+              </div>
+            </td>
             <td><div class="date-badge">27/11/2027</div><div class="time-badge">09h00 (Kids)</div></td>
+            <td><span class="price-badge">1º Lote: R$ 79,00</span></td>
             <td><span class="city-badge badge-df">Brasília - DF</span></td>
-            <td>Esplanada dos Ministérios (ao lado Min. Cidadania)</td>
+            <td>Esplanada dos Ministérios (ao lado do Min. da Cidadania)</td>
             <td><div class="dist-box">2-3a: 50m • 4-5a: 100m • 6-7a: 200m • 8-9a: 250m • 10-11a: 400m • 12a: 500m</div></td>
             <td>
               <div class="action-col">
-                <a class="btn btn-primary" href="https://www.ticketsports.com.br/e/maratona-monumental-de-brasilia-2027-88993" target="_blank">🔗 Ticket Sports</a>
-                <a class="btn btn-pdf" href="regulamentos/Regulamento_Maratona_Monumental_Kids_2027_DF.pdf" target="_blank">📄 Baixar PDF</a>
+                <a class="btn btn-primary" href="https://www.ticketsports.com.br/e/maratona-monumental-de-brasilia-2027-88993" target="_blank">🔗 Inscrição</a>
+                <a class='btn btn-pdf' href='regulamentos/Regulamento_Maratona_Monumental_Kids_2027_DF.pdf' target='_blank'>📄 Baixar PDF</a>
               </div>
             </td>
-          </tr>
-        </tbody>
+          </tr>        </tbody>
       </table>
     </div>
   </section>
@@ -317,66 +397,86 @@
           <tr>
             <th>Nome da Corrida</th>
             <th>Data & Horário</th>
+            <th>Preço / Lote</th>
             <th>Cidade</th>
             <th>Local do Evento</th>
             <th>Distâncias por Idade</th>
             <th>Inscrição & Regulamento</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td><div class="race-name">Rota040 - 2ª Edição</div></td>
+        <tbody>          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">Rota040 - 2ª Edição</span>
+                <span class='badge-novo'>✨ NOVO</span>
+              </div>
+            </td>
             <td><div class="date-badge">05/12/2026</div><div class="time-badge">16h30 (Kids) | 17h30 (Geral)</div></td>
+            <td><span class="price-badge">A partir de R$ 55,00</span></td>
             <td><span class="city-badge badge-go">Aparecida de Goiânia - GO</span></td>
             <td>Parque Tamanduá</td>
             <td><div class="dist-box">Corrida Kids participativa</div></td>
             <td>
               <div class="action-col">
-                <a class="btn btn-primary" href="https://www.ticketsports.com.br/e/rota040-2a-edicao-88957" target="_blank">🔗 Ticket Sports</a>
-                <a class="btn btn-outline" href="https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88957/54f204e1f16b487eaee629fdefe75da0639313730896866659.docx" target="_blank">📄 Baixar DOCX</a>
+                <a class="btn btn-primary" href="https://www.ticketsports.com.br/e/rota040-2a-edicao-88957" target="_blank">🔗 Inscrição</a>
+                <a class='btn btn-outline' href='https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88957/54f204e1f16b487eaee629fdefe75da0639313730896866659.docx' target='_blank'>📄 Ver Regulamento</a>
               </div>
             </td>
-          </tr>
-          <tr>
-            <td><div class="race-name">9ª Corrida Desafio do Lago Night Run</div></td>
+          </tr>          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">9ª Corrida Desafio do Lago Night Run</span>
+                <span class='badge-novo'>✨ NOVO</span>
+              </div>
+            </td>
             <td><div class="date-badge">12/12/2026</div><div class="time-badge">19h00 (Geral)</div></td>
+            <td><span class="price-badge price-free">Gratuito (Vagas Limitadas)</span></td>
             <td><span class="city-badge badge-go">Cidade Ocidental - GO</span></td>
             <td>Orla do Lago Jacob</td>
-            <td><div class="dist-box">Corrida das Crianças (inscrições gratuitas presenciais)</div></td>
+            <td><div class="dist-box">Corrida das Crianças (inscrições presenciais)</div></td>
             <td>
               <div class="action-col">
-                <a class="btn btn-primary" href="https://centraldacorrida.com.br/evento/9corridadesafiodolago" target="_blank">🔗 Central da Corrida</a>
-                <span class="pdf-status">Secretaria de Educação</span>
+                <a class="btn btn-primary" href="https://centraldacorrida.com.br/evento/9corridadesafiodolago" target="_blank">🔗 Inscrição</a>
+                <span class='pdf-status'>No site oficial</span>
               </div>
             </td>
-          </tr>
-          <tr>
-            <td><div class="race-name">1ª Corrida de Reis de Trindade</div></td>
+          </tr>          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">1ª Corrida de Reis de Trindade</span>
+                <span class='badge-novo'>✨ NOVO</span>
+              </div>
+            </td>
             <td><div class="date-badge">23/01/2027</div><div class="time-badge">16h00</div></td>
+            <td><span class="price-badge">1º Lote: R$ 40,00</span></td>
             <td><span class="city-badge badge-go">Trindade - GO</span></td>
             <td>Rua Flamboiã, Qd 20, Lt 4 – Setor Dona Íris 2</td>
-            <td><div class="dist-box">Kids: <strong>400 metros</strong> (a partir de 8 anos)</div></td>
+            <td><div class="dist-box">Kids: 400 metros (a partir de 8 anos)</div></td>
             <td>
               <div class="action-col">
-                <a class="btn btn-primary" href="https://gominhasinscricoes.com.br/evento/1a-corrida-de-reis-de-trindade" target="_blank">🔗 Minhas Inscrições</a>
-                <span class="pdf-status">Regulamento no portal</span>
+                <a class="btn btn-primary" href="https://gominhasinscricoes.com.br/evento/1a-corrida-de-reis-de-trindade" target="_blank">🔗 Inscrição</a>
+                <span class='pdf-status'>No site oficial</span>
               </div>
             </td>
-          </tr>
-          <tr>
-            <td><div class="race-name">Happy Birthday Run (3ª Edição)</div></td>
+          </tr>          <tr>
+            <td>
+              <div class="race-title-box">
+                <span class="race-name">Happy Birthday Run (3ª Edição)</span>
+                <span class='badge-novo'>✨ NOVO</span>
+              </div>
+            </td>
             <td><div class="date-badge">31/01/2027</div><div class="time-badge">Manhã</div></td>
+            <td><span class="price-badge">1º Lote Kids: R$ 65,00</span></td>
             <td><span class="city-badge badge-go">Anápolis - GO</span></td>
             <td>Kartódromo de Anápolis</td>
             <td><div class="dist-box">3-5a: até 100m • 6-9a: 300m • 10-12a: 500m</div></td>
             <td>
               <div class="action-col">
-                <a class="btn btn-primary" href="https://www.ticketsports.com.br/e/happy-birthday-run-89171" target="_blank">🔗 Ticket Sports</a>
-                <a class="btn btn-pdf" href="regulamentos/Regulamento_Happy_Birthday_Run_Kids_2027_GO.pdf" target="_blank">📄 Baixar PDF</a>
+                <a class="btn btn-primary" href="https://www.ticketsports.com.br/e/happy-birthday-run-89171" target="_blank">🔗 Inscrição</a>
+                <a class='btn btn-pdf' href='regulamentos/Regulamento_Happy_Birthday_Run_Kids_2027_GO.pdf' target='_blank'>📄 Baixar PDF</a>
               </div>
             </td>
-          </tr>
-        </tbody>
+          </tr>        </tbody>
       </table>
     </div>
   </section>
