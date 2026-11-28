@@ -332,11 +332,11 @@ function Gerar-TabelaHtml {
 <title>Calendário Corrida Kids — DF & GO | Regulamentos e Inscrições</title>
 
 <!-- Meta Tags para Compartilhamento (WhatsApp, Telegram, Facebook, Twitter, LinkedIn) -->
-<meta name="description" content="Calendário atualizado de corridas infantis e categorias kids no Distrito Federal e Goiás. Regulamentos em PDF e links diretos para inscrição.">
+<meta name="description" content="Calendário atualizado de corridas infantis e categorias kids no DF e GO, com varredura automática e diária em 16 plataformas. Inclui locais, datas, valores, distâncias, links para inscrições, regulamentos em PDF para download direto e destaque para eventos novos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://osvaldoescorcio.github.io/corridas-kids-df-go/">
 <meta property="og:title" content="Calendário Corrida Kids — DF & GO">
-<meta property="og:description" content="Calendário atualizado de corridas infantis e categorias kids no Distrito Federal e Goiás. Baixe regulamentos em PDF e confira os links diretos para inscrição.">
+<meta property="og:description" content="Calendário atualizado de corridas infantis e categorias kids no DF e GO, com varredura automática e diária em 16 plataformas. Inclui locais, datas, valores, distâncias, links para inscrições, regulamentos em PDF para download direto e destaque para eventos novos.">
 <meta property="og:image" content="https://osvaldoescorcio.github.io/corridas-kids-df-go/thumbnail.jpg">
 <meta property="og:image:secure_url" content="https://osvaldoescorcio.github.io/corridas-kids-df-go/thumbnail.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -347,7 +347,7 @@ function Gerar-TabelaHtml {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://osvaldoescorcio.github.io/corridas-kids-df-go/">
 <meta name="twitter:title" content="Calendário Corrida Kids — DF & GO">
-<meta name="twitter:description" content="Calendário de corridas infantis e categorias kids no Distrito Federal e Goiás. Regulamentos em PDF e links diretos.">
+<meta name="twitter:description" content="Calendário atualizado de corridas infantis e categorias kids no DF e GO, com varredura automática e diária em 16 plataformas. Inclui locais, datas, valores, distâncias, links para inscrições, regulamentos em PDF para download direto e destaque para eventos novos.">
 <meta name="twitter:image" content="https://osvaldoescorcio.github.io/corridas-kids-df-go/thumbnail.jpg">
 
 <!-- Favicon / Ícone de Atalho -->
@@ -574,7 +574,7 @@ function Gerar-TabelaHtml {
     </div>
     <div class="badge-live">Monitoramento Diário Ativo • 07:00 AM</div>
     <h1>Corridas Kids — DF & Goiás</h1>
-    <p class="subtitle">Varredura diária com exclusão automática de corridas passadas, destaque de eventos novos (7 dias) e valores de lote.</p>
+    <p class="subtitle">Calendário atualizado de corridas infantis e categorias kids no DF e GO, com varredura automática e diária em 16 plataformas. Inclui locais, datas, valores, distâncias, links para inscrições, regulamentos em PDF para download direto e destaque para eventos novos.</p>
   </header>
 
   <div class="stats-grid">

@@ -1,6 +1,6 @@
 # 🏃‍♂️ Monitor de Corridas Kids — Distrito Federal & Goiás
 
-Sistema automatizado de busca diária (às 07:00 AM) por corridas infantis (*kids*) ou corridas de adulto com categoria *kids* no Distrito Federal e em Goiás.
+Calendário atualizado de corridas infantis e categorias kids no DF e GO, com varredura automática e diária em 16 plataformas. Inclui locais, datas, valores, distâncias, links para inscrições, regulamentos em PDF para download direto e destaque para eventos novos.
 
 🌐 **Acesse a Tabela Online (GitHub Pages):**
 > [https://osvaldoescorcio.github.io/corridas-kids-df-go/](https://osvaldoescorcio.github.io/corridas-kids-df-go/)
