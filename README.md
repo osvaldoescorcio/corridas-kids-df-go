@@ -3,7 +3,7 @@
 Sistema automatizado de busca diária (às 07:00 AM) por corridas infantis (*kids*) ou corridas de adulto com categoria *kids* no Distrito Federal e em Goiás.
 
 🌐 **Acesse a Tabela Online (GitHub Pages):**
-> [https://<seu-usuario>.github.io/<seu-repositorio>/](https://<seu-usuario>.github.io/<seu-repositorio>/)
+> [https://osvaldoescorcio.github.io/corridas-kids-df-go/](https://osvaldoescorcio.github.io/corridas-kids-df-go/)
 
 ---
 
