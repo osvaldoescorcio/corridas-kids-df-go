@@ -3,70 +3,70 @@
                              "DataDescoberta":  "2026-11-28",
                              "DataDownload":  "",
                              "Nome":  "LIVE! 42K 2027 - Brasília",
-                             "Arquivo":  ""
+                             "Arquivo":  "Regulamento_LIVE_42K_Brasilia_2027_DF.pdf"
                          },
     "df_maratona_brasilia_2027":  {
-                                      "Arquivo":  "Regulamento_Maratona_Brasilia_2027_DF.pdf",
+                                      "TamanhoBytes":  284985,
                                       "DataDownload":  "2026-11-28 11:51:31",
-                                      "Nome":  "Maratona Brasília 2027",
                                       "DataDescoberta":  "2026-11-28",
-                                      "TamanhoBytes":  284985
+                                      "Arquivo":  "Regulamento_Maratona_Brasilia_2027_DF.pdf",
+                                      "Nome":  "Maratona Brasília 2027"
                                   },
     "df_liverun_brasilia_2026":  {
                                      "DataDescoberta":  "2026-11-28",
                                      "DataDownload":  "",
                                      "Nome":  "LIVE! RUN XP - Brasília 2026",
-                                     "Arquivo":  ""
+                                     "Arquivo":  "Regulamento_LIVE_RUN_XP_Brasilia_2026_DF.pdf"
                                  },
     "go_desafio_do_lago_2026":  {
                                     "DataDescoberta":  "2026-11-28",
                                     "DataDownload":  "",
                                     "Nome":  "9ª Corrida Desafio do Lago Night Run",
-                                    "Arquivo":  ""
+                                    "Arquivo":  "Regulamento_Desafio_do_Lago_Night_Run_2026_GO.pdf"
                                 },
     "df_brutus_race_selva_2027":  {
                                       "DataDescoberta":  "2026-11-28",
                                       "DataDownload":  "",
                                       "Nome":  "Brutus Race - Etapa Selva 2027 Brasília",
-                                      "Arquivo":  ""
+                                      "Arquivo":  "Regulamento_Brutus_Race_Selva_2027_DF.pdf"
                                   },
     "go_reis_trindade_2027":  {
                                   "DataDescoberta":  "2026-11-28",
                                   "DataDownload":  "",
                                   "Nome":  "1ª Corrida de Reis de Trindade",
-                                  "Arquivo":  ""
+                                  "Arquivo":  "Regulamento_1_Corrida_de_Reis_Trindade_2027_GO.pdf"
                               },
     "go_rota040_2ed_2026":  {
                                 "DataDescoberta":  "2026-11-28",
                                 "DataDownload":  "",
                                 "Nome":  "Rota040 - 2ª Edição",
-                                "Arquivo":  ""
+                                "Arquivo":  "Regulamento_Rota040_2_Edicao_2026_GO.pdf"
                             },
     "df_nacao_torcedora_2026":  {
-                                    "Arquivo":  "Regulamento_Nacao_Torcedora_2026_DF.pdf",
+                                    "TamanhoBytes":  836716,
                                     "DataDownload":  "2026-11-28 11:51:30",
-                                    "Nome":  "Nação Torcedora 2026",
                                     "DataDescoberta":  "2026-11-28",
-                                    "TamanhoBytes":  836716
+                                    "Arquivo":  "Regulamento_Nacao_Torcedora_2026_DF.pdf",
+                                    "Nome":  "Nação Torcedora 2026"
                                 },
     "go_happy_birthday_run_2027":  {
-                                       "Arquivo":  "Regulamento_Happy_Birthday_Run_Kids_2027_GO.pdf",
+                                       "TamanhoBytes":  232443,
                                        "DataDownload":  "2026-11-28 11:51:31",
-                                       "Nome":  "Happy Birthday Run (3ª Edição)",
                                        "DataDescoberta":  "2026-11-28",
-                                       "TamanhoBytes":  232443
+                                       "Arquivo":  "Regulamento_Happy_Birthday_Run_Kids_2027_GO.pdf",
+                                       "Nome":  "Happy Birthday Run (3ª Edição)"
                                    },
     "df_monumental_kids_2027":  {
-                                    "Arquivo":  "Regulamento_Maratona_Monumental_Kids_2027_DF.pdf",
+                                    "TamanhoBytes":  515231,
                                     "DataDownload":  "2026-11-28 11:51:31",
-                                    "Nome":  "Maratona Monumental 2027 (Monumental Kids Run)",
                                     "DataDescoberta":  "2026-11-28",
-                                    "TamanhoBytes":  515231
+                                    "Arquivo":  "Regulamento_Maratona_Monumental_Kids_2027_DF.pdf",
+                                    "Nome":  "Maratona Monumental 2027 (Monumental Kids Run)"
                                 },
     "df_festa_do_corredor_2027":  {
                                       "DataDescoberta":  "2026-11-28",
                                       "DataDownload":  "",
                                       "Nome":  "28ª Festa do Corredor",
-                                      "Arquivo":  ""
+                                      "Arquivo":  "Regulamento_28_Festa_do_Corredor_2027_DF.pdf"
                                   }
 }

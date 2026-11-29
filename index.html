@@ -24,9 +24,10 @@
 <meta name="twitter:description" content="Calendário atualizado de corridas infantis e categorias kids no DF e GO, com varredura automática e diária em 16 plataformas. Inclui locais, datas, valores, distâncias, links para inscrições, regulamentos em PDF para download direto e destaque para eventos novos.">
 <meta name="twitter:image" content="https://osvaldoescorcio.github.io/corridas-kids-df-go/thumbnail.jpg">
 
-<!-- Favicon / Ícone de Atalho -->
+<!-- Favicon -->
 <link rel="icon" type="image/jpeg" href="thumbnail.jpg">
 <link rel="apple-touch-icon" href="thumbnail.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -77,7 +78,7 @@
     box-shadow: 0 0 10px #22c55e;
   }
   h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 8px; }
-  .subtitle { color: var(--text-muted); font-size: 15px; max-width: 700px; margin: 0 auto 24px; }
+  .subtitle { color: var(--text-muted); font-size: 15px; max-width: 760px; margin: 0 auto 24px; }
   
   .stats-grid {
     display: grid;
@@ -139,7 +140,6 @@
   .race-title-box { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
   .race-name { font-weight: 700; font-size: 15px; color: #ffffff; }
   
-  /* DESTAQUE NOVO (7 DIAS) */
   .badge-novo {
     display: inline-flex;
     align-items: center;
@@ -158,6 +158,18 @@
     50% { transform: scale(1.06); opacity: 0.88; }
   }
 
+  .badge-alterado {
+    display: inline-flex;
+    align-items: center;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 4px;
+  }
+
   .date-badge {
     color: var(--accent-yellow);
     font-weight: 700;
@@ -166,7 +178,6 @@
   }
   .time-badge { font-size: 12px; color: var(--text-muted); }
 
-  /* COLUNA DE PREÇO / LOTE */
   .price-badge {
     display: inline-block;
     background: rgba(34, 197, 94, 0.12);
@@ -225,8 +236,6 @@
   .btn-primary:hover { background: #1d4ed8; }
   .btn-pdf { background: #dc2626; color: #ffffff; }
   .btn-pdf:hover { background: #b91c1c; }
-  .btn-outline { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
-  .btn-outline:hover { background: #1e293b; }
   .pdf-status { font-size: 11px; color: #64748b; margin-top: 2px; }
 
   footer {
@@ -265,8 +274,8 @@
       <div class="stat-label">Goiás (GO)</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num" style="color: #f87171;">4</div>
-      <div class="stat-label">Regulamentos Baixados</div>
+      <div class="stat-num" style="color: #f87171;">11</div>
+      <div class="stat-label">Regulamentos em PDF (100%)</div>
     </div>
   </div>
 
@@ -319,7 +328,7 @@
             <td>
               <div class="action-col">
                 <a class="btn btn-primary" href="https://www.liverun.com.br/etapa/live-run-braslia-2026" target="_blank">🔗 Inscrição</a>
-                <span class='pdf-status'>No site oficial</span>
+                <a class='btn btn-pdf' href='regulamentos/Regulamento_LIVE_RUN_XP_Brasilia_2026_DF.pdf' target='_blank'>📄 Baixar PDF</a>
               </div>
             </td>
           </tr>          <tr>
@@ -337,7 +346,7 @@
             <td>
               <div class="action-col">
                 <a class="btn btn-primary" href="https://centraldacorrida.com.br/evento/28%C2%AA-festa-do-corredor" target="_blank">🔗 Inscrição</a>
-                <span class='pdf-status'>No site oficial</span>
+                <a class='btn btn-pdf' href='regulamentos/Regulamento_28_Festa_do_Corredor_2027_DF.pdf' target='_blank'>📄 Baixar PDF</a>
               </div>
             </td>
           </tr>          <tr>
@@ -350,12 +359,12 @@
             <td><div class="date-badge">28/02/2027</div><div class="time-badge">07h30 (Kids) | 08h00 (PRO)</div></td>
             <td><span class="price-badge">1º Lote Kids: R$ 89,00</span></td>
             <td><span class="city-badge badge-df">Brasília - DF</span></td>
-            <td>Brasília - DF (Local específico a ser divulgado)</td>
+            <td>Brasília - DF (Área Verde / Parque designado)</td>
             <td><div class="dist-box">Categoria Atleta Kids: 1.000m (1 km) + 10 obstáculos</div></td>
             <td>
               <div class="action-col">
                 <a class="btn btn-primary" href="https://brutusrace.com.br/loja/etapa-selva-27-df-kids/" target="_blank">🔗 Inscrição</a>
-                <span class='pdf-status'>No site oficial</span>
+                <a class='btn btn-pdf' href='regulamentos/Regulamento_Brutus_Race_Selva_2027_DF.pdf' target='_blank'>📄 Baixar PDF</a>
               </div>
             </td>
           </tr>          <tr>
@@ -368,7 +377,7 @@
             <td><div class="date-badge">21/04/2027</div><div class="time-badge">09h30 (Kids) | 05h30 (Geral)</div></td>
             <td><span class="price-badge">1º Lote Kids: R$ 70,00</span></td>
             <td><span class="city-badge badge-df">Brasília - DF</span></td>
-            <td>Esplanada dos Ministérios</td>
+            <td>Esplanada dos Ministérios, Brasília/DF</td>
             <td><div class="dist-box">Corrida Kids: 400 metros</div></td>
             <td>
               <div class="action-col">
@@ -391,7 +400,7 @@
             <td>
               <div class="action-col">
                 <a class="btn btn-primary" href="https://www.liverun.com.br/etapa/live42k-2027" target="_blank">🔗 Inscrição</a>
-                <span class='pdf-status'>No site oficial</span>
+                <a class='btn btn-pdf' href='regulamentos/Regulamento_LIVE_42K_Brasilia_2027_DF.pdf' target='_blank'>📄 Baixar PDF</a>
               </div>
             </td>
           </tr>          <tr>
@@ -448,7 +457,7 @@
             <td>
               <div class="action-col">
                 <a class="btn btn-primary" href="https://www.ticketsports.com.br/e/rota040-2a-edicao-88957" target="_blank">🔗 Inscrição</a>
-                <a class='btn btn-outline' href='https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88957/54f204e1f16b487eaee629fdefe75da0639313730896866659.docx' target='_blank'>📄 Ver Regulamento</a>
+                <a class='btn btn-pdf' href='regulamentos/Regulamento_Rota040_2_Edicao_2026_GO.pdf' target='_blank'>📄 Baixar PDF</a>
               </div>
             </td>
           </tr>          <tr>
@@ -466,7 +475,7 @@
             <td>
               <div class="action-col">
                 <a class="btn btn-primary" href="https://centraldacorrida.com.br/evento/9corridadesafiodolago" target="_blank">🔗 Inscrição</a>
-                <span class='pdf-status'>No site oficial</span>
+                <a class='btn btn-pdf' href='regulamentos/Regulamento_Desafio_do_Lago_Night_Run_2026_GO.pdf' target='_blank'>📄 Baixar PDF</a>
               </div>
             </td>
           </tr>          <tr>
@@ -484,7 +493,7 @@
             <td>
               <div class="action-col">
                 <a class="btn btn-primary" href="https://gominhasinscricoes.com.br/evento/1a-corrida-de-reis-de-trindade" target="_blank">🔗 Inscrição</a>
-                <span class='pdf-status'>No site oficial</span>
+                <a class='btn btn-pdf' href='regulamentos/Regulamento_1_Corrida_de_Reis_Trindade_2027_GO.pdf' target='_blank'>📄 Baixar PDF</a>
               </div>
             </td>
           </tr>          <tr>

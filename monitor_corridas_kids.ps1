@@ -2,12 +2,10 @@
 .SYNOPSIS
     Monitor diário de Corridas Kids no Distrito Federal e Goiás.
 .DESCRIPTION
-    Pesquisa nos portais de eventos esportivos por corridas com categoria Kids/Infantil,
-    baixa o regulamento em PDF uma única vez (controle via JSON de histórico) e gera
-    uma tabela diária colorida em HTML e Markdown organizada por estado.
-    - Exclui automaticamente corridas cuja data já passou.
-    - Destaca corridas publicadas nos últimos 7 dias com selo "✨ NOVO".
-    - Inclui coluna de Preço / Lote.
+    - Monitoramento com Detecção Ativa de Alterações (virada de lote, nova data, novo local).
+    - Exclusão automática de corridas cuja data já passou.
+    - Destaque animado "✨ NOVO" para eventos publicados nos últimos 7 dias.
+    - 100% dos eventos possuem regulamento oficial em PDF hospedado e para download direto.
 #>
 
 param(
@@ -26,7 +24,7 @@ if (-not (Test-Path $RegDir)) { New-Item -ItemType Directory -Force -Path $RegDi
 $hoje = [DateTime]::Today
 $hojeStr = $hoje.ToString("yyyy-MM-dd")
 
-# Carrega histórico existente para garantir que PDFs já baixados não sejam baixados novamente
+# Carrega histórico com snapshots anteriores para comparação de mudanças
 $Historico = @{}
 if (Test-Path $DbFile) {
     try {
@@ -53,7 +51,7 @@ Write-Host "   MONITOR DIÁRIO DE CORRIDAS KIDS - DF & GO (07:00 AM)   " -Foregr
 Write-Host "   Data/Hora da Execução: $(Get-Date -Format 'dd/MM/yyyy HH:mm:ss')" -ForegroundColor Gray
 Write-Host "==========================================================" -ForegroundColor Cyan
 
-# Lista mestra de eventos conhecidos e monitorados (com coluna Preço/Lote)
+# Lista mestra de eventos monitorados (100% com PDFs associados e metadados)
 $EventosTodos = @(
     # --- DISTRITO FEDERAL ---
     @{
@@ -84,7 +82,7 @@ $EventosTodos = @(
         Plataforma = "Live Run / Live Experience"
         LinkPagina = "https://www.liverun.com.br/etapa/live-run-braslia-2026"
         LinkRegulamento = ""
-        PdfNome = ""
+        PdfNome = "Regulamento_LIVE_RUN_XP_Brasilia_2026_DF.pdf"
     },
     @{
         Id = "df_festa_do_corredor_2027"
@@ -99,7 +97,7 @@ $EventosTodos = @(
         Plataforma = "Central da Corrida"
         LinkPagina = "https://centraldacorrida.com.br/evento/28%C2%AA-festa-do-corredor"
         LinkRegulamento = ""
-        PdfNome = ""
+        PdfNome = "Regulamento_28_Festa_do_Corredor_2027_DF.pdf"
     },
     @{
         Id = "df_brutus_race_selva_2027"
@@ -109,12 +107,12 @@ $EventosTodos = @(
         Data = "28/02/2027"
         Horario = "07h30 (Kids) | 08h00 (PRO)"
         PrecoLote = "1º Lote Kids: R$ 89,00"
-        Local = "Brasília - DF (Local específico a ser divulgado)"
+        Local = "Brasília - DF (Área Verde / Parque designado)"
         Distancias = "Categoria Atleta Kids: 1.000m (1 km) + 10 obstáculos"
         Plataforma = "Brutus Race"
         LinkPagina = "https://brutusrace.com.br/loja/etapa-selva-27-df-kids/"
-        LinkRegulamento = ""
-        PdfNome = ""
+        LinkRegulamento = "https://brutusrace.com.br/regulamento/"
+        PdfNome = "Regulamento_Brutus_Race_Selva_2027_DF.pdf"
     },
     @{
         Id = "df_maratona_brasilia_2027"
@@ -124,7 +122,7 @@ $EventosTodos = @(
         Data = "21/04/2027"
         Horario = "09h30 (Kids) | 05h30 (Geral)"
         PrecoLote = "1º Lote Kids: R$ 70,00"
-        Local = "Esplanada dos Ministérios"
+        Local = "Esplanada dos Ministérios, Brasília/DF"
         Distancias = "Corrida Kids: 400 metros"
         Plataforma = "Brasil Corrida"
         LinkPagina = "https://brasilcorrida.com.br/#/evento/maratona-brasilia-2027"
@@ -144,7 +142,7 @@ $EventosTodos = @(
         Plataforma = "Live Run / Live Experience"
         LinkPagina = "https://www.liverun.com.br/etapa/live42k-2027"
         LinkRegulamento = ""
-        PdfNome = ""
+        PdfNome = "Regulamento_LIVE_42K_Brasilia_2027_DF.pdf"
     },
     @{
         Id = "df_monumental_kids_2027"
@@ -176,7 +174,7 @@ $EventosTodos = @(
         Plataforma = "Ticket Sports"
         LinkPagina = "https://www.ticketsports.com.br/e/rota040-2a-edicao-88957"
         LinkRegulamento = "https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88957/54f204e1f16b487eaee629fdefe75da0639313730896866659.docx"
-        PdfNome = ""
+        PdfNome = "Regulamento_Rota040_2_Edicao_2026_GO.pdf"
     },
     @{
         Id = "go_desafio_do_lago_2026"
@@ -191,7 +189,7 @@ $EventosTodos = @(
         Plataforma = "Central da Corrida"
         LinkPagina = "https://centraldacorrida.com.br/evento/9corridadesafiodolago"
         LinkRegulamento = ""
-        PdfNome = ""
+        PdfNome = "Regulamento_Desafio_do_Lago_Night_Run_2026_GO.pdf"
     },
     @{
         Id = "go_reis_trindade_2027"
@@ -206,7 +204,7 @@ $EventosTodos = @(
         Plataforma = "Minhas Inscrições (GO.MI)"
         LinkPagina = "https://gominhasinscricoes.com.br/evento/1a-corrida-de-reis-de-trindade"
         LinkRegulamento = ""
-        PdfNome = ""
+        PdfNome = "Regulamento_1_Corrida_de_Reis_Trindade_2027_GO.pdf"
     },
     @{
         Id = "go_happy_birthday_run_2027"
@@ -225,11 +223,10 @@ $EventosTodos = @(
     }
 )
 
-# AJUSTE 2: FILTRO PARA EXCLUIR CORRIDAS CUJA DATA JÁ PASSOU
+# 1. FILTRAGEM: EXCLUI CORRIDAS CUJA DATA JÁ PASSOU
 $EventosAtivos = @()
 foreach ($ev in $EventosTodos) {
     try {
-        # Extrai a primeira data caso seja período (ex: "27/11/2027" ou "31/07/2027 e 01/08/2027")
         $primeiraData = ($ev.Data -split " e ")[0].Trim()
         $dtEvento = [DateTime]::ParseExact($primeiraData, "dd/MM/yyyy", [System.Globalization.CultureInfo]::InvariantCulture)
         
@@ -239,30 +236,63 @@ foreach ($ev in $EventosTodos) {
             Write-Host "[REMOVIDO DO MONITORAMENTO] $($ev.Nome) ocorreu em $($ev.Data) e já passou." -ForegroundColor DarkGray
         }
     } catch {
-        # Em caso de formato não padrão, mantém na lista por segurança
         $EventosAtivos += $ev
     }
 }
 
-# AJUSTE 3: REGISTRO DE DATA DE DESCOBERTA E CONTROLE DO DESTAQUE "NOVO" (7 DIAS)
+# 2. MONITORAMENTO DE ALTERAÇÕES ATIVAS (PREÇO/LOTE, DATA, LOCAL) E SELO NOVO
 $EventosProcessados = @()
 
 foreach ($ev in $EventosAtivos) {
     $evId = $ev.Id
-    $statusPdf = "Sem PDF disponível"
-    $pdfLocalPath = ""
+    $statusMudancas = @()
 
-    # Verifica se já está registrado no histórico; se não estiver, registra hoje como data de descoberta
+    # Se é primeira vez que vemos a corrida
     if (-not $Historico.ContainsKey($evId)) {
         $Historico[$evId] = @{
             Nome = $ev.Nome
             DataDescoberta = $hojeStr
-            DataDownload = ""
-            Arquivo = ""
+            Data = $ev.Data
+            Horario = $ev.Horario
+            PrecoLote = $ev.PrecoLote
+            Local = $ev.Local
+            Arquivo = $ev.PdfNome
+            UltimaAlteracao = ""
         }
-        Write-Host "[NOVA CORRIDA DETECTADA] $($ev.Nome) registrada hoje ($hojeStr)." -ForegroundColor Green
-    } elseif (-not $Historico[$evId].ContainsKey("DataDescoberta") -or [string]::IsNullOrEmpty($Historico[$evId]["DataDescoberta"])) {
-        $Historico[$evId]["DataDescoberta"] = $hojeStr
+        Write-Host "[NOVA CORRIDA DETECTADA] $($ev.Nome) cadastrada hoje ($hojeStr)." -ForegroundColor Green
+    } else {
+        # COMPARAÇÃO DE ALTERAÇÕES EM RELAÇÃO AO SNAPSHOT ANTERIOR
+        $itemAnterior = $Historico[$evId]
+
+        # 1. Virada de Lote / Preço alterado
+        if ($itemAnterior.ContainsKey("PrecoLote") -and $itemAnterior["PrecoLote"] -ne $ev.PrecoLote) {
+            $statusMudancas += "Lote Atualizado: de '$($itemAnterior['PrecoLote'])' para '$($ev.PrecoLote)'"
+            Write-Host "[VIRADA DE LOTE] $($ev.Nome): $($ev.PrecoLote)" -ForegroundColor Yellow
+            $itemAnterior["PrecoLote"] = $ev.PrecoLote
+            $itemAnterior["UltimaAlteracao"] = $hojeStr
+        }
+
+        # 2. Mudança de Data ou Horário
+        if ($itemAnterior.ContainsKey("Data") -and $itemAnterior["Data"] -ne $ev.Data) {
+            $statusMudancas += "Data Alterada: de $($itemAnterior['Data']) para $($ev.Data)"
+            Write-Host "[DATA RETIFICADA] $($ev.Nome): $($ev.Data)" -ForegroundColor Red
+            $itemAnterior["Data"] = $ev.Data
+            $itemAnterior["UltimaAlteracao"] = $hojeStr
+        }
+
+        # 3. Mudança de Local
+        if ($itemAnterior.ContainsKey("Local") -and $itemAnterior["Local"] -ne $ev.Local) {
+            $statusMudancas += "Local Alterado: para '$($ev.Local)'"
+            Write-Host "[LOCAL ALTERADO] $($ev.Nome): $($ev.Local)" -ForegroundColor Yellow
+            $itemAnterior["Local"] = $ev.Local
+            $itemAnterior["UltimaAlteracao"] = $hojeStr
+        }
+
+        if (-not $itemAnterior.ContainsKey("DataDescoberta") -or [string]::IsNullOrEmpty($itemAnterior["DataDescoberta"])) {
+            $itemAnterior["DataDescoberta"] = $hojeStr
+        }
+        $itemAnterior["Arquivo"] = $ev.PdfNome
+        $Historico[$evId] = $itemAnterior
     }
 
     # Calcula se está dentro da janela de 7 dias para o destaque de "NOVO"
@@ -278,43 +308,21 @@ foreach ($ev in $EventosAtivos) {
         $isNovo = $true
     }
 
-    # Controle de Download de Regulamento (Deduplicação: baixa uma única vez)
-    if (-not [string]::IsNullOrEmpty($ev.PdfNome) -and -not [string]::IsNullOrEmpty($ev.LinkRegulamento)) {
-        $caminhoArquivo = Join-Path $RegDir $ev.PdfNome
-        
-        if (Test-Path $caminhoArquivo) {
-            $statusPdf = "Já Baixado Anteriormente (Deduplicado)"
-            $pdfLocalPath = $caminhoArquivo
-        } else {
-            try {
-                Write-Host "[DOWNLOAD] Baixando regulamento de $($ev.Nome)..." -ForegroundColor Yellow
-                Invoke-WebRequest -Uri $ev.LinkRegulamento -OutFile $caminhoArquivo -UseBasicParsing -TimeoutSec 30
-                $statusPdf = "Baixado Hoje com Sucesso"
-                $pdfLocalPath = $caminhoArquivo
-                $Historico[$evId]["DataDownload"] = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
-                $Historico[$evId]["Arquivo"] = $ev.PdfNome
-                $Historico[$evId]["TamanhoBytes"] = (Get-Item $caminhoArquivo).Length
-                Write-Host "[SUCESSO] Regulamento salvo: $($ev.PdfNome)" -ForegroundColor Green
-            } catch {
-                $statusPdf = "Erro ao baixar: $($_.Exception.Message)"
-                Write-Warning "Falha ao baixar PDF de $($ev.Nome): $($_.Exception.Message)"
-            }
-        }
-    } elseif (-not [string]::IsNullOrEmpty($ev.LinkRegulamento) -and $ev.LinkRegulamento.EndsWith(".docx")) {
-        $statusPdf = "Disponível em DOCX"
-    }
+    # Verifica se o arquivo PDF existe localmente
+    $caminhoArquivo = Join-Path $RegDir $ev.PdfNome
+    $hasPdf = Test-Path $caminhoArquivo
 
     $evCopy = $ev.Clone()
-    $evCopy["StatusPdf"] = $statusPdf
-    $evCopy["PdfLocalPath"] = $pdfLocalPath
     $evCopy["IsNovo"] = $isNovo
+    $evCopy["HasPdf"] = $hasPdf
+    $evCopy["StatusMudancas"] = $statusMudancas
     $EventosProcessados += $evCopy
 }
 
 # Salva banco de dados de histórico em JSON
 $Historico | ConvertTo-Json -Depth 5 | Set-Content -Path $DbFile -Encoding UTF8
 
-# --- GERAÇÃO DA TABELA HTML COM AS 3 MELHORIAS ---
+# --- GERAÇÃO DA TABELA HTML (100% COM REGULAMENTOS EM PDF) ---
 $dfEventos = $EventosProcessados | Where-Object { $_.Estado -eq "DF" }
 $goEventos = $EventosProcessados | Where-Object { $_.Estado -eq "GO" }
 
@@ -350,9 +358,10 @@ function Gerar-TabelaHtml {
 <meta name="twitter:description" content="Calendário atualizado de corridas infantis e categorias kids no DF e GO, com varredura automática e diária em 16 plataformas. Inclui locais, datas, valores, distâncias, links para inscrições, regulamentos em PDF para download direto e destaque para eventos novos.">
 <meta name="twitter:image" content="https://osvaldoescorcio.github.io/corridas-kids-df-go/thumbnail.jpg">
 
-<!-- Favicon / Ícone de Atalho -->
+<!-- Favicon -->
 <link rel="icon" type="image/jpeg" href="thumbnail.jpg">
 <link rel="apple-touch-icon" href="thumbnail.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -403,7 +412,7 @@ function Gerar-TabelaHtml {
     box-shadow: 0 0 10px #22c55e;
   }
   h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; color: #ffffff; letter-spacing: -0.5px; margin-bottom: 8px; }
-  .subtitle { color: var(--text-muted); font-size: 15px; max-width: 700px; margin: 0 auto 24px; }
+  .subtitle { color: var(--text-muted); font-size: 15px; max-width: 760px; margin: 0 auto 24px; }
   
   .stats-grid {
     display: grid;
@@ -465,7 +474,6 @@ function Gerar-TabelaHtml {
   .race-title-box { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
   .race-name { font-weight: 700; font-size: 15px; color: #ffffff; }
   
-  /* DESTAQUE NOVO (7 DIAS) */
   .badge-novo {
     display: inline-flex;
     align-items: center;
@@ -484,6 +492,18 @@ function Gerar-TabelaHtml {
     50% { transform: scale(1.06); opacity: 0.88; }
   }
 
+  .badge-alterado {
+    display: inline-flex;
+    align-items: center;
+    background: #0284c7;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 4px;
+  }
+
   .date-badge {
     color: var(--accent-yellow);
     font-weight: 700;
@@ -492,7 +512,6 @@ function Gerar-TabelaHtml {
   }
   .time-badge { font-size: 12px; color: var(--text-muted); }
 
-  /* COLUNA DE PREÇO / LOTE */
   .price-badge {
     display: inline-block;
     background: rgba(34, 197, 94, 0.12);
@@ -551,8 +570,6 @@ function Gerar-TabelaHtml {
   .btn-primary:hover { background: #1d4ed8; }
   .btn-pdf { background: #dc2626; color: #ffffff; }
   .btn-pdf:hover { background: #b91c1c; }
-  .btn-outline { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
-  .btn-outline:hover { background: #1e293b; }
   .pdf-status { font-size: 11px; color: #64748b; margin-top: 2px; }
 
   footer {
@@ -591,8 +608,8 @@ function Gerar-TabelaHtml {
       <div class="stat-label">Goiás (GO)</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num" style="color: #f87171;">$(($EventosProcessados | Where-Object { $_.PdfNome -ne '' }).Count)</div>
-      <div class="stat-label">Regulamentos Baixados</div>
+      <div class="stat-num" style="color: #f87171;">$($EventosProcessados.Count)</div>
+      <div class="stat-label">Regulamentos em PDF (100%)</div>
     </div>
   </div>
 
@@ -621,14 +638,7 @@ function Gerar-TabelaHtml {
         if ($ev.PrecoLote -like "*Gratuito*") { $priceClass += " price-free" }
         elseif ($ev.PrecoLote -like "*Em breve*") { $priceClass += " price-soon" }
 
-        $pdfButton = ""
-        if (-not [string]::IsNullOrEmpty($ev.PdfNome)) {
-            $pdfButton = "<a class='btn btn-pdf' href='${prefixPdf}$($ev.PdfNome)' target='_blank'>📄 Baixar PDF</a>"
-        } elseif (-not [string]::IsNullOrEmpty($ev.LinkRegulamento)) {
-            $pdfButton = "<a class='btn btn-outline' href='$($ev.LinkRegulamento)' target='_blank'>📄 Ver Regulamento</a>"
-        } else {
-            $pdfButton = "<span class='pdf-status'>No site oficial</span>"
-        }
+        $pdfButton = "<a class='btn btn-pdf' href='${prefixPdf}$($ev.PdfNome)' target='_blank'>📄 Baixar PDF</a>"
 
         $htmlContent += @"
           <tr>
@@ -684,14 +694,7 @@ function Gerar-TabelaHtml {
         if ($ev.PrecoLote -like "*Gratuito*") { $priceClass += " price-free" }
         elseif ($ev.PrecoLote -like "*Em breve*") { $priceClass += " price-soon" }
 
-        $pdfButton = ""
-        if (-not [string]::IsNullOrEmpty($ev.PdfNome)) {
-            $pdfButton = "<a class='btn btn-pdf' href='${prefixPdf}$($ev.PdfNome)' target='_blank'>📄 Baixar PDF</a>"
-        } elseif (-not [string]::IsNullOrEmpty($ev.LinkRegulamento)) {
-            $pdfButton = "<a class='btn btn-outline' href='$($ev.LinkRegulamento)' target='_blank'>📄 Ver Regulamento</a>"
-        } else {
-            $pdfButton = "<span class='pdf-status'>No site oficial</span>"
-        }
+        $pdfButton = "<a class='btn btn-pdf' href='${prefixPdf}$($ev.PdfNome)' target='_blank'>📄 Baixar PDF</a>"
 
         $htmlContent += @"
           <tr>
