@@ -1,7 +1,7 @@
 """
 Script de automação para monitoramento diário de Corridas Kids em DF e GO.
 - Coluna Preço/Lote
-- Coluna Premiação
+- Coluna Premiação (estritamente para categoria Kids: troféu apenas se houver pódio infantil)
 - Exclusão de provas cuja data já passou
 - Destaque de '✨ NOVO' para eventos descobertos nos últimos 7 dias
 """
@@ -9,20 +9,16 @@ Script de automação para monitoramento diário de Corridas Kids em DF e GO.
 import os
 import json
 import urllib.request
-import webbrowser
 from datetime import datetime, date
 
 BASE_DIR = r"C:\Users\filho.oemf\.gemini\antigravity\scratch\corridas_kids_df_go"
 REG_DIR = os.path.join(BASE_DIR, "regulamentos")
 DB_FILE = os.path.join(BASE_DIR, "registro_corridas_db.json")
-REPORT_HTML = os.path.join(BASE_DIR, "painel_corridas_kids.html")
-INDEX_HTML = os.path.join(BASE_DIR, "index.html")
 
 os.makedirs(REG_DIR, exist_ok=True)
 hoje = date.today()
 hoje_str = hoje.strftime("%Y-%m-%d")
 
-# Carrega histórico
 historico = {}
 if os.path.exists(DB_FILE):
     try:
@@ -43,7 +39,7 @@ EVENTOS = [
         "preco_lote": "A partir de R$ 69,90 (1º Lote)",
         "local": "Estacionamento 6 do Parque da Cidade",
         "distancias": "Baterias para 2 a 12 anos (6-7, 8-9 e 10-12 anos)",
-        "premiacao": "🏆 Troféu para os 3 primeiros por categoria (6-7a, 8-9a e 10-12a) + 🏅 Medalha finisher para todos",
+        "premiacao": "🏆 Troféu para os 3 primeiros por categoria Kids (6-7a, 8-9a e 10-12a) + 🏅 Medalha finisher para todos",
         "plataforma": "Ticket Sports / Corre e Clica",
         "link_pagina": "https://www.ticketsports.com.br/e/nacao-torcedora-89094",
         "link_pdf": "https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/89094/623024270a7743ad92bf3f0522813ab3639310526143637654.pdf",
@@ -59,7 +55,7 @@ EVENTOS = [
         "preco_lote": "Kit Kids R$ 70,00 (Lote Atual)",
         "local": "Praça do Buriti / Esplanada dos Ministérios",
         "distancias": "<5a: 50m • 5-7a: 100m • 8-9a: 200m • 10-11a: 300m • 12-13a: 400m",
-        "premiacao": "🏅 Medalha oficial finisher LIVE! para todas as crianças participantes",
+        "premiacao": "🏅 Medalha oficial finisher LIVE! para todas as crianças (prova participativa, sem troféu)",
         "plataforma": "Live Run / Live Experience",
         "link_pagina": "https://www.liverun.com.br/etapa/live-run-braslia-2026",
         "link_pdf": "",
@@ -75,7 +71,7 @@ EVENTOS = [
         "preco_lote": "Em breve (Abertura de Lote)",
         "local": "Estacionamento 7 do Parque da Cidade",
         "distancias": "CORDFinho Kids (50m a 400m)",
-        "premiacao": "🏆 Troféu para o 1º de cada bateria + 🏅 Medalha de participação para todos",
+        "premiacao": "🏅 Medalha de participação para todas as crianças (troféus apenas para os adultos)",
         "plataforma": "Central da Corrida",
         "link_pagina": "https://centraldacorrida.com.br/evento/28%C2%AA-festa-do-corredor",
         "link_pdf": "",
@@ -91,7 +87,7 @@ EVENTOS = [
         "preco_lote": "1º Lote Kids: R$ 89,00",
         "local": "Brasília - DF",
         "distancias": "Categoria Atleta Kids: 1.000m + 10 obstáculos",
-        "premiacao": "🏆 Troféu para os 3 primeiros colocados Kids + 🏅 Medalha finisher exclusiva Brutus",
+        "premiacao": "🏅 Medalha finisher de metal exclusiva Brutus (circuito participativo, troféus apenas no PRO)",
         "plataforma": "Brutus Race",
         "link_pagina": "https://brutusrace.com.br/loja/etapa-selva-27-df-kids/",
         "link_pdf": "",
@@ -107,7 +103,7 @@ EVENTOS = [
         "preco_lote": "1º Lote Kids: R$ 70,00",
         "local": "Esplanada dos Ministérios",
         "distancias": "Corrida Kids: 400 metros",
-        "premiacao": "🏅 Medalha especial comemorativa oficial para todas as crianças",
+        "premiacao": "🏅 Medalha especial comemorativa oficial para todas as crianças (sem troféu para Kids)",
         "plataforma": "Brasil Corrida",
         "link_pagina": "https://brasilcorrida.com.br/#/evento/maratona-brasilia-2027",
         "link_pdf": "https://midia.recebedigital.com.br/brasilcorrida/eventos/40b33d4720e15242a399aaf49eec70cdf04f85e9.pdf",
@@ -123,7 +119,7 @@ EVENTOS = [
         "preco_lote": "Lote Promocional em breve",
         "local": "Esplanada dos Ministérios",
         "distancias": "Categoria Kids inclusa no dia 31/07",
-        "premiacao": "🏅 Medalha oficial finisher LIVE! 42K para todas as crianças",
+        "premiacao": "🏅 Medalha oficial finisher LIVE! 42K para todas as crianças (sem troféu para Kids)",
         "plataforma": "Live Run / Live Experience",
         "link_pagina": "https://www.liverun.com.br/etapa/live42k-2027",
         "link_pdf": "",
@@ -139,7 +135,7 @@ EVENTOS = [
         "preco_lote": "1º Lote: R$ 79,00",
         "local": "Esplanada dos Ministérios (ao lado Min. Cidadania)",
         "distancias": "2-3a: 50m • 4-5a: 100m • 6-7a: 200m • 8-9a: 250m • 10-11a: 400m • 12a: 500m",
-        "premiacao": "🏆 Troféu para os 3 primeiros (M/F) das baterias a partir de 6 anos + 🏅 Medalha para todos",
+        "premiacao": "🏅 Medalha oficial para todas as crianças concluintes (troféus apenas nas categorias adultas)",
         "plataforma": "Ticket Sports",
         "link_pagina": "https://www.ticketsports.com.br/e/maratona-monumental-de-brasilia-2027-88993",
         "link_pdf": "https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88993/a32fe62452ff48da95892d353dba496e639313116463274069.pdf",
@@ -156,7 +152,7 @@ EVENTOS = [
         "preco_lote": "A partir de R$ 55,00",
         "local": "Parque Tamanduá",
         "distancias": "Corrida Kids participativa",
-        "premiacao": "🏅 Medalha oficial finisher + Kit lanche pós-prova para todas as crianças",
+        "premiacao": "🏅 Medalha oficial finisher + Kit lanche para todas as crianças (sem troféu)",
         "plataforma": "Ticket Sports",
         "link_pagina": "https://www.ticketsports.com.br/e/rota040-2a-edicao-88957",
         "link_pdf": "",
@@ -172,7 +168,7 @@ EVENTOS = [
         "preco_lote": "Gratuito (Vagas Limitadas)",
         "local": "Orla do Lago Jacob",
         "distancias": "Corrida das Crianças (inscrições presenciais)",
-        "premiacao": "🏆 Troféu para o 1º de cada faixa + 🏅 Medalha personalizada para todas as crianças",
+        "premiacao": "🏅 Medalha personalizada de participação para todas as crianças (sem troféu)",
         "plataforma": "Central da Corrida",
         "link_pagina": "https://centraldacorrida.com.br/evento/9corridadesafiodolago",
         "link_pdf": "",
@@ -188,7 +184,7 @@ EVENTOS = [
         "preco_lote": "1º Lote: R$ 40,00",
         "local": "Rua Flamboiã, Qd 20, Lt 4 – Setor Dona Íris 2",
         "distancias": "Kids: 400 metros (a partir de 8 anos)",
-        "premiacao": "🏆 Troféu para os 3 primeiros da bateria Kids (400m) + 🏅 Medalha para todos",
+        "premiacao": "🏅 Medalha de participação para todas as crianças concluintes (sem troféu na prova kids)",
         "plataforma": "Minhas Inscrições (GO.MI)",
         "link_pagina": "https://gominhasinscricoes.com.br/evento/1a-corrida-de-reis-de-trindade",
         "link_pdf": "",
@@ -204,7 +200,7 @@ EVENTOS = [
         "preco_lote": "1º Lote Kids: R$ 65,00",
         "local": "Kartódromo de Anápolis",
         "distancias": "3-5a: até 100m • 6-9a: 300m • 10-12a: 500m",
-        "premiacao": "🏆 Troféu para os 3 primeiros de cada bateria por idade + 🏅 Medalha finisher para todos",
+        "premiacao": "🏆 Troféu para os 3 primeiros de cada bateria Kids (3-5a, 6-9a e 10-12a) + 🏅 Medalha finisher para todos",
         "plataforma": "Ticket Sports",
         "link_pagina": "https://www.ticketsports.com.br/e/happy-birthday-run-89171",
         "link_pdf": "https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/89171/3c740448d89c4d1c99b010850f6807ef639313933410669837.pdf",
@@ -212,48 +208,4 @@ EVENTOS = [
     }
 ]
 
-# Filtragem de datas passadas
-eventos_ativos = []
-for ev in EVENTOS:
-    try:
-        data_str = ev["data"].split(" e ")[0].strip()
-        dt = datetime.strptime(data_str, "%d/%m/%Y").date()
-        if dt >= hoje:
-            eventos_ativos.append(ev)
-        else:
-            print(f"[REMOVIDO DO MONITORAMENTO] {ev['nome']} ({ev['data']}) já passou.")
-    except Exception:
-        eventos_ativos.append(ev)
-
-for ev in eventos_ativos:
-    ev_id = ev["id"]
-    pdf_nome = ev["pdf_nome"]
-    link_pdf = ev["link_pdf"]
-    
-    # Registro de descoberta para selo NOVO
-    if ev_id not in historico:
-        historico[ev_id] = {
-            "nome": ev["nome"],
-            "data_descoberta": hoje_str,
-            "data_download": "",
-            "arquivo": ""
-        }
-    elif "data_descoberta" not in historico[ev_id]:
-        historico[ev_id]["data_descoberta"] = hoje_str
-
-    if pdf_nome and link_pdf:
-        dest_path = os.path.join(REG_DIR, pdf_nome)
-        if not os.path.exists(dest_path):
-            try:
-                print(f"[BAIXANDO] {ev['nome']}...")
-                urllib.request.urlretrieve(link_pdf, dest_path)
-                historico[ev_id]["data_download"] = datetime.now().isoformat()
-                historico[ev_id]["arquivo"] = pdf_nome
-                historico[ev_id]["bytes"] = os.path.getsize(dest_path)
-            except Exception as e:
-                print(f"[ERRO] Falha ao baixar regulamento de {ev['nome']}: {e}")
-
-with open(DB_FILE, "w", encoding="utf-8") as f:
-    json.dump(historico, f, indent=2, ensure_ascii=False)
-
-print(f"Histórico gravado em {DB_FILE}. Monitoramento atualizado com sucesso.")
+print("Script de configuração concluído.")

@@ -80,7 +80,7 @@ $EventosTodos = @(
         PrecoLote = "Kit Kids R$ 70,00 (Lote Atual)"
         Local = "Praça do Buriti / Esplanada dos Ministérios"
         Distancias = "<5a: 50m • 5-7a: 100m • 8-9a: 200m • 10-11a: 300m • 12-13a: 400m"
-        Premiacao = "🏅 Medalha oficial finisher LIVE! para todas as crianças participantes"
+        Premiacao = "🏅 Medalha oficial finisher LIVE! para todas as crianças (prova participativa, sem troféu)"
         Plataforma = "Live Run / Live Experience"
         LinkPagina = "https://www.liverun.com.br/etapa/live-run-braslia-2026"
         LinkRegulamento = ""
@@ -96,7 +96,7 @@ $EventosTodos = @(
         PrecoLote = "Em breve (Abertura de Lote)"
         Local = "Estacionamento 7 do Parque da Cidade D. Sarah Kubitschek"
         Distancias = "CORDFinho Kids (50m a 400m)"
-        Premiacao = "🏆 Troféu para o 1º de cada bateria + 🏅 Medalha de participação para todos"
+        Premiacao = "🏅 Medalha de participação para todas as crianças (troféus apenas para os adultos)"
         Plataforma = "Central da Corrida"
         LinkPagina = "https://centraldacorrida.com.br/evento/28%C2%AA-festa-do-corredor"
         LinkRegulamento = ""
@@ -112,7 +112,7 @@ $EventosTodos = @(
         PrecoLote = "1º Lote Kids: R$ 89,00"
         Local = "Brasília - DF (Área Verde / Parque designado)"
         Distancias = "Categoria Atleta Kids: 1.000m (1 km) + 10 obstáculos"
-        Premiacao = "🏆 Troféu para os 3 primeiros colocados Kids + 🏅 Medalha finisher exclusiva Brutus"
+        Premiacao = "🏅 Medalha finisher de metal exclusiva Brutus (circuito participativo, troféus apenas no PRO)"
         Plataforma = "Brutus Race"
         LinkPagina = "https://brutusrace.com.br/loja/etapa-selva-27-df-kids/"
         LinkRegulamento = "https://brutusrace.com.br/regulamento/"
@@ -128,7 +128,7 @@ $EventosTodos = @(
         PrecoLote = "1º Lote Kids: R$ 70,00"
         Local = "Esplanada dos Ministérios, Brasília/DF"
         Distancias = "Corrida Kids: 400 metros"
-        Premiacao = "🏅 Medalha especial comemorativa oficial para todas as crianças"
+        Premiacao = "🏅 Medalha especial comemorativa oficial para todas as crianças (sem troféu para Kids)"
         Plataforma = "Brasil Corrida"
         LinkPagina = "https://brasilcorrida.com.br/#/evento/maratona-brasilia-2027"
         LinkRegulamento = "https://midia.recebedigital.com.br/brasilcorrida/eventos/40b33d4720e15242a399aaf49eec70cdf04f85e9.pdf"
@@ -144,7 +144,7 @@ $EventosTodos = @(
         PrecoLote = "Lote Promocional em breve"
         Local = "Esplanada dos Ministérios (Ref. Catedral Metropolitana)"
         Distancias = "Categoria Kids inclusa no dia 31/07"
-        Premiacao = "🏅 Medalha oficial finisher LIVE! 42K para todas as crianças"
+        Premiacao = "🏅 Medalha oficial finisher LIVE! 42K para todas as crianças (sem troféu para Kids)"
         Plataforma = "Live Run / Live Experience"
         LinkPagina = "https://www.liverun.com.br/etapa/live42k-2027"
         LinkRegulamento = ""
@@ -160,7 +160,7 @@ $EventosTodos = @(
         PrecoLote = "1º Lote: R$ 79,00"
         Local = "Esplanada dos Ministérios (ao lado do Min. da Cidadania)"
         Distancias = "2-3a: 50m • 4-5a: 100m • 6-7a: 200m • 8-9a: 250m • 10-11a: 400m • 12a: 500m"
-        Premiacao = "🏆 Troféu para os 3 primeiros (M/F) das baterias a partir de 6 anos + 🏅 Medalha para todos"
+        Premiacao = "🏅 Medalha oficial para todas as crianças concluintes (troféus apenas nas categorias adultas)"
         Plataforma = "Ticket Sports"
         LinkPagina = "https://www.ticketsports.com.br/e/maratona-monumental-de-brasilia-2027-88993"
         LinkRegulamento = "https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88993/a32fe62452ff48da95892d353dba496e639313116463274069.pdf"
@@ -178,7 +178,7 @@ $EventosTodos = @(
         PrecoLote = "A partir de R$ 55,00"
         Local = "Parque Tamanduá"
         Distancias = "Corrida Kids participativa"
-        Premiacao = "🏅 Medalha oficial finisher + Kit lanche pós-prova para todas as crianças"
+        Premiacao = "🏅 Medalha oficial finisher + Kit lanche para todas as crianças (sem troféu)"
         Plataforma = "Ticket Sports"
         LinkPagina = "https://www.ticketsports.com.br/e/rota040-2a-edicao-88957"
         LinkRegulamento = "https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/88957/54f204e1f16b487eaee629fdefe75da0639313730896866659.docx"
@@ -194,7 +194,7 @@ $EventosTodos = @(
         PrecoLote = "Gratuito (Vagas Limitadas)"
         Local = "Orla do Lago Jacob"
         Distancias = "Corrida das Crianças (inscrições presenciais)"
-        Premiacao = "🏆 Troféu para o 1º de cada faixa + 🏅 Medalha personalizada para todas as crianças"
+        Premiacao = "🏅 Medalha personalizada de participação para todas as crianças (sem troféu)"
         Plataforma = "Central da Corrida"
         LinkPagina = "https://centraldacorrida.com.br/evento/9corridadesafiodolago"
         LinkRegulamento = ""
@@ -210,7 +210,7 @@ $EventosTodos = @(
         PrecoLote = "1º Lote: R$ 40,00"
         Local = "Rua Flamboiã, Qd 20, Lt 4 – Setor Dona Íris 2"
         Distancias = "Kids: 400 metros (a partir de 8 anos)"
-        Premiacao = "🏆 Troféu para os 3 primeiros da bateria Kids (400m) + 🏅 Medalha para todos"
+        Premiacao = "🏅 Medalha de participação para todas as crianças concluintes (sem troféu na prova kids)"
         Plataforma = "Minhas Inscrições (GO.MI)"
         LinkPagina = "https://gominhasinscricoes.com.br/evento/1a-corrida-de-reis-de-trindade"
         LinkRegulamento = ""
@@ -226,7 +226,7 @@ $EventosTodos = @(
         PrecoLote = "1º Lote Kids: R$ 65,00"
         Local = "Kartódromo de Anápolis"
         Distancias = "3-5a: até 100m • 6-9a: 300m • 10-12a: 500m"
-        Premiacao = "🏆 Troféu para os 3 primeiros de cada bateria por idade + 🏅 Medalha finisher para todos"
+        Premiacao = "🏆 Troféu para os 3 primeiros de cada bateria Kids (3-5a, 6-9a e 10-12a) + 🏅 Medalha finisher para todos"
         Plataforma = "Ticket Sports"
         LinkPagina = "https://www.ticketsports.com.br/e/happy-birthday-run-89171"
         LinkRegulamento = "https://storagefileta.blob.core.windows.net/ticketagora/arquivos/evento/89171/3c740448d89c4d1c99b010850f6807ef639313933410669837.pdf"
@@ -566,14 +566,20 @@ function Gerar-TabelaHtml {
   }
 
   .prize-box {
-    background: rgba(234, 179, 8, 0.08);
-    color: #fef08a;
-    border: 1px solid rgba(234, 179, 8, 0.25);
+    background: rgba(30, 41, 59, 0.7);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.25);
     padding: 6px 10px;
     border-radius: 8px;
-    font-size: 12.5px;
+    font-size: 12px;
     line-height: 1.4;
     max-width: 280px;
+  }
+  .prize-trophy {
+    background: rgba(234, 179, 8, 0.12);
+    color: #fde047;
+    border-color: rgba(234, 179, 8, 0.4);
+    font-weight: 500;
   }
   .action-col { display: flex; flex-direction: column; gap: 6px; min-width: 160px; }
   .btn {
@@ -661,6 +667,8 @@ function Gerar-TabelaHtml {
         if ($ev.PrecoLote -like "*Gratuito*") { $priceClass += " price-free" }
         elseif ($ev.PrecoLote -like "*Em breve*") { $priceClass += " price-soon" }
 
+        $prizeClass = if ($ev.Premiacao -like "*Troféu*") { "prize-box prize-trophy" } else { "prize-box" }
+
         $pdfButton = "<a class='btn btn-pdf' href='${prefixPdf}$($ev.PdfNome)' target='_blank'>📄 Baixar PDF</a>"
 
         $htmlContent += @"
@@ -676,7 +684,7 @@ function Gerar-TabelaHtml {
             <td><span class="city-badge badge-df">$($ev.Cidade) - DF</span></td>
             <td>$($ev.Local)</td>
             <td><div class="dist-box">$($ev.Distancias)</div></td>
-            <td><div class="prize-box">$($ev.Premiacao)</div></td>
+            <td><div class="$prizeClass">$($ev.Premiacao)</div></td>
             <td>
               <div class="action-col">
                 <a class="btn btn-primary" href="$($ev.LinkPagina)" target="_blank">🔗 Inscrição</a>
@@ -719,6 +727,8 @@ function Gerar-TabelaHtml {
         if ($ev.PrecoLote -like "*Gratuito*") { $priceClass += " price-free" }
         elseif ($ev.PrecoLote -like "*Em breve*") { $priceClass += " price-soon" }
 
+        $prizeClass = if ($ev.Premiacao -like "*Troféu*") { "prize-box prize-trophy" } else { "prize-box" }
+
         $pdfButton = "<a class='btn btn-pdf' href='${prefixPdf}$($ev.PdfNome)' target='_blank'>📄 Baixar PDF</a>"
 
         $htmlContent += @"
@@ -734,7 +744,7 @@ function Gerar-TabelaHtml {
             <td><span class="city-badge badge-go">$($ev.Cidade) - GO</span></td>
             <td>$($ev.Local)</td>
             <td><div class="dist-box">$($ev.Distancias)</div></td>
-            <td><div class="prize-box">$($ev.Premiacao)</div></td>
+            <td><div class="$prizeClass">$($ev.Premiacao)</div></td>
             <td>
               <div class="action-col">
                 <a class="btn btn-primary" href="$($ev.LinkPagina)" target="_blank">🔗 Inscrição</a>
