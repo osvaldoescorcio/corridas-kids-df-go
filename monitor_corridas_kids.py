@@ -84,7 +84,7 @@ EVENTOS = [
         "cidade": "Brasília",
         "data": "28/02/2027",
         "horario": "07h30 (Kids)",
-        "preco_lote": "1º Lote Kids: R$ 89,00",
+        "preco_lote": "Lote Atual: R$ 120,00",
         "local": "Brasília - DF",
         "distancias": "Categoria Atleta Kids: 1.000m + 10 obstáculos",
         "premiacao": "🏅 Medalha finisher de metal exclusiva Brutus (circuito participativo, troféus apenas no PRO)",

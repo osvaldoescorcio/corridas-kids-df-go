@@ -109,7 +109,7 @@ $EventosTodos = @(
         Cidade = "Brasília"
         Data = "28/02/2027"
         Horario = "07h30 (Kids) | 08h00 (PRO)"
-        PrecoLote = "1º Lote Kids: R$ 89,00"
+        PrecoLote = "Lote Atual: R$ 120,00"
         Local = "Brasília - DF (Área Verde / Parque designado)"
         Distancias = "Categoria Atleta Kids: 1.000m (1 km) + 10 obstáculos"
         Premiacao = "🏅 Medalha finisher de metal exclusiva Brutus (circuito participativo, troféus apenas no PRO)"
@@ -251,12 +251,64 @@ foreach ($ev in $EventosTodos) {
     }
 }
 
+# Função de Consulta Web Ativa de Preços/Lotes (via Edge Headless integrado ao proxy)
+function Obter-PrecoWebKids($url, $plataforma) {
+    $edgeExe = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+    if (-not (Test-Path $edgeExe) -or [string]::IsNullOrWhiteSpace($url)) {
+        return $null
+    }
+    
+    try {
+        $pinfo = New-Object System.Diagnostics.ProcessStartInfo
+        $pinfo.FileName = $edgeExe
+        $pinfo.Arguments = "--headless --disable-gpu --dump-dom `"$url`""
+        $pinfo.RedirectStandardOutput = $true
+        $pinfo.UseShellExecute = $false
+        $pinfo.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+
+        $p = [System.Diagnostics.Process]::Start($pinfo)
+        $html = $p.StandardOutput.ReadToEnd()
+        [void]$p.WaitForExit(15000)
+
+        if ([string]::IsNullOrWhiteSpace($html)) { return $null }
+
+        # Caso 1: WooCommerce / Brutus Race (seletores diretos da loja)
+        if ($plataforma -like "*Brutus*" -or $url -like "*brutusrace*") {
+            if ($html -match 'data-price="(\d+(?:\.\d{2})?)"' -or $html -match 'class="cpf-product-price"\s*value="(\d+)"') {
+                $val = [decimal]$matches[1]
+                return "Lote Atual: R$ {0:N2}" -f $val
+            }
+            if ($html -match 'woocommerce-Price-currencySymbol">R\$</span>\s*([\d.,]+)') {
+                return "Lote Atual: R$ $($matches[1])"
+            }
+        }
+
+        # Caso 2: Padrão geral procurando por 'Kids' e preço associado
+        if ($html -match '(?i)(?:kids|infantil)[^<]{0,100}R\$\s*([\d]+(?:[.,]\d{2})?)') {
+            return "Lote Atual Kids: R$ $($matches[1])"
+        }
+
+        return $null
+    } catch {
+        return $null
+    }
+}
+
 # 2. MONITORAMENTO DE ALTERAÇÕES ATIVAS (PREÇO/LOTE, DATA, LOCAL) E SELO NOVO
 $EventosProcessados = @()
 
 foreach ($ev in $EventosAtivos) {
     $evId = $ev.Id
     $statusMudancas = @()
+
+    # Consulta ativa na Web para extrair preço e virada de lote em tempo real
+    $precoDetectadoWeb = Obter-PrecoWebKids -url $ev.LinkPagina -plataforma $ev.Plataforma
+    if (-not [string]::IsNullOrWhiteSpace($precoDetectadoWeb)) {
+        if ($precoDetectadoWeb -ne $ev.PrecoLote) {
+            Write-Host "[VARREDURA ONLINE] Preço atualizado via Web para $($ev.Nome): $precoDetectadoWeb" -ForegroundColor Magenta
+            $ev.PrecoLote = $precoDetectadoWeb
+        }
+    }
 
     # Se é primeira vez que vemos a corrida
     if (-not $Historico.ContainsKey($evId)) {
@@ -269,22 +321,32 @@ foreach ($ev in $EventosAtivos) {
             Local = $ev.Local
             Arquivo = $ev.PdfNome
             UltimaAlteracao = ""
+            HistoricoPrecos = @( @{ Data = $hojeStr; Preco = $ev.PrecoLote } )
         }
         Write-Host "[NOVA CORRIDA DETECTADA] $($ev.Nome) cadastrada hoje ($hojeStr)." -ForegroundColor Green
     } else {
         # COMPARAÇÃO DE ALTERAÇÕES EM RELAÇÃO AO SNAPSHOT ANTERIOR
         $itemAnterior = $Historico[$evId]
 
-        # 1. Virada de Lote / Preço alterado
-        if ($itemAnterior.ContainsKey("PrecoLote") -and $itemAnterior["PrecoLote"] -ne $ev.PrecoLote) {
+        # 1. Inicialização e Virada de Lote / Preço alterado
+        if (-not $itemAnterior.ContainsKey("PrecoLote") -or [string]::IsNullOrEmpty($itemAnterior["PrecoLote"])) {
+            $itemAnterior["PrecoLote"] = $ev.PrecoLote
+        } elseif ($itemAnterior["PrecoLote"] -ne $ev.PrecoLote) {
             $statusMudancas += "Lote Atualizado: de '$($itemAnterior['PrecoLote'])' para '$($ev.PrecoLote)'"
-            Write-Host "[VIRADA DE LOTE] $($ev.Nome): $($ev.PrecoLote)" -ForegroundColor Yellow
+            Write-Host "[VIRADA DE LOTE DETECTADA] $($ev.Nome): de '$($itemAnterior['PrecoLote'])' para '$($ev.PrecoLote)'" -ForegroundColor Yellow
             $itemAnterior["PrecoLote"] = $ev.PrecoLote
             $itemAnterior["UltimaAlteracao"] = $hojeStr
+
+            if (-not $itemAnterior.ContainsKey("HistoricoPrecos") -or -not ($itemAnterior["HistoricoPrecos"] -is [System.Collections.IEnumerable])) {
+                $itemAnterior["HistoricoPrecos"] = @()
+            }
+            $itemAnterior["HistoricoPrecos"] += @{ Data = $hojeStr; Preco = $ev.PrecoLote }
         }
 
         # 2. Mudança de Data ou Horário
-        if ($itemAnterior.ContainsKey("Data") -and $itemAnterior["Data"] -ne $ev.Data) {
+        if (-not $itemAnterior.ContainsKey("Data") -or [string]::IsNullOrEmpty($itemAnterior["Data"])) {
+            $itemAnterior["Data"] = $ev.Data
+        } elseif ($itemAnterior["Data"] -ne $ev.Data) {
             $statusMudancas += "Data Alterada: de $($itemAnterior['Data']) para $($ev.Data)"
             Write-Host "[DATA RETIFICADA] $($ev.Nome): $($ev.Data)" -ForegroundColor Red
             $itemAnterior["Data"] = $ev.Data
@@ -292,7 +354,9 @@ foreach ($ev in $EventosAtivos) {
         }
 
         # 3. Mudança de Local
-        if ($itemAnterior.ContainsKey("Local") -and $itemAnterior["Local"] -ne $ev.Local) {
+        if (-not $itemAnterior.ContainsKey("Local") -or [string]::IsNullOrEmpty($itemAnterior["Local"])) {
+            $itemAnterior["Local"] = $ev.Local
+        } elseif ($itemAnterior["Local"] -ne $ev.Local) {
             $statusMudancas += "Local Alterado: para '$($ev.Local)'"
             Write-Host "[LOCAL ALTERADO] $($ev.Nome): $($ev.Local)" -ForegroundColor Yellow
             $itemAnterior["Local"] = $ev.Local
@@ -780,6 +844,28 @@ $webHtml = Gerar-TabelaHtml -isPublicWeb $true
 $webHtml | Set-Content -Path $IndexHtml -Encoding UTF8
 
 Write-Host "Relatórios atualizados: painel_corridas_kids.html e index.html" -ForegroundColor Green
+
+# Sincronização automática com GitHub Pages (se Git estiver instalado)
+$gitExe = "C:\Users\filho.oemf\AppData\Local\Programs\MinGit\cmd\git.exe"
+if (Test-Path $gitExe) {
+    try {
+        & $gitExe -C $BaseDir add index.html painel_corridas_kids.html registro_corridas_db.json
+        $statusGit = & $gitExe -C $BaseDir status --porcelain
+        if ($statusGit) {
+            Write-Host "Subindo alterações para o GitHub Pages..." -ForegroundColor Cyan
+            & $gitExe -C $BaseDir commit -m "chore(auto): varredura e atualizacao de precos/lotes"
+            $authFile = Join-Path $BaseDir "git_auth.txt"
+            if (Test-Path $authFile) {
+                $pat = (Get-Content $authFile -Raw).Trim()
+                $pushUrl = "https://${pat}@github.com/osvaldoescorcio/corridas-kids-df-go.git"
+                & $gitExe -C $BaseDir push $pushUrl main --quiet
+                Write-Host "GitHub Pages atualizado com sucesso!" -ForegroundColor Green
+            }
+        }
+    } catch {
+        Write-Warning "Aviso na sincronizacao com GitHub: $($_.Exception.Message)"
+    }
+}
 
 # Abre automaticamente o painel no navegador padrão
 try {

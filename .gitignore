@@ -15,3 +15,6 @@ Desktop.ini
 
 *.ps1
 *.bat
+git_auth.txt
+*.html_dump
+brutus_dump.html
