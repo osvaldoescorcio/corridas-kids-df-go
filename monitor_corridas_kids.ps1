@@ -18,6 +18,11 @@ $RegDir = Join-Path $BaseDir "regulamentos"
 $DbFile = Join-Path $BaseDir "registro_corridas_db.json"
 $ReportHtml = Join-Path $BaseDir "painel_corridas_kids.html"
 $IndexHtml = Join-Path $BaseDir "index.html"
+$NotificadorScript = Join-Path $BaseDir "notificador_whatsapp.ps1"
+
+if (Test-Path $NotificadorScript) {
+    . $NotificadorScript
+}
 
 if (-not (Test-Path $RegDir)) { New-Item -ItemType Directory -Force -Path $RegDir | Out-Null }
 
@@ -296,6 +301,7 @@ function Obter-PrecoWebKids($url, $plataforma) {
 
 # 2. MONITORAMENTO DE ALTERAÇÕES ATIVAS (PREÇO/LOTE, DATA, LOCAL) E SELO NOVO
 $EventosProcessados = @()
+$NovasCorridasParaNotificar = @()
 
 foreach ($ev in $EventosAtivos) {
     $evId = $ev.Id
@@ -321,12 +327,20 @@ foreach ($ev in $EventosAtivos) {
             Local = $ev.Local
             Arquivo = $ev.PdfNome
             UltimaAlteracao = ""
+            NotificadoWhatsApp = $false
+            DataNotificacaoWhatsApp = ""
             HistoricoPrecos = @( @{ Data = $hojeStr; Preco = $ev.PrecoLote } )
         }
-        Write-Host "[NOVA CORRIDA DETECTADA] $($ev.Nome) cadastrada hoje ($hojeStr)." -ForegroundColor Green
+        $NovasCorridasParaNotificar += $ev
+        Write-Host "[NOVA CORRIDA DETECTADA] $($ev.Nome) cadastrada hoje ($hojeStr) — agendada para alerta WhatsApp." -ForegroundColor Green
     } else {
         # COMPARAÇÃO DE ALTERAÇÕES EM RELAÇÃO AO SNAPSHOT ANTERIOR
         $itemAnterior = $Historico[$evId]
+
+        # Reenvia alerta se uma corrida nova anterior ainda estiver pendente de notificação
+        if ($itemAnterior.ContainsKey("NotificadoWhatsApp") -and $itemAnterior["NotificadoWhatsApp"] -eq $false) {
+            $NovasCorridasParaNotificar += $ev
+        }
 
         # 1. Inicialização e Virada de Lote / Preço alterado
         if (-not $itemAnterior.ContainsKey("PrecoLote") -or [string]::IsNullOrEmpty($itemAnterior["PrecoLote"])) {
@@ -864,6 +878,24 @@ if (Test-Path $gitExe) {
         }
     } catch {
         Write-Warning "Aviso na sincronizacao com GitHub: $($_.Exception.Message)"
+    }
+}
+
+# Disparo automático de alertas Push via WhatsApp para corridas recém-publicadas
+# (Executado após o push para o site público já estar atualizado quando os pais clicarem no link)
+if ($NovasCorridasParaNotificar.Count -gt 0 -and (Get-Command Enviar-AlertaWhatsAppNovaCorrida -ErrorAction SilentlyContinue)) {
+    Write-Host "`n[PUSH WHATSAPP] $($NovasCorridasParaNotificar.Count) nova(s) corrida(s) para notificar..." -ForegroundColor Cyan
+    $alterouStatusNotificacao = $false
+    foreach ($novaCorrida in $NovasCorridasParaNotificar) {
+        $resultadoPush = Enviar-AlertaWhatsAppNovaCorrida -Evento $novaCorrida -BaseDir $BaseDir
+        if ($resultadoPush.Sucesso) {
+            $Historico[$novaCorrida.Id]["NotificadoWhatsApp"] = $true
+            $Historico[$novaCorrida.Id]["DataNotificacaoWhatsApp"] = (Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+            $alterouStatusNotificacao = $true
+        }
+    }
+    if ($alterouStatusNotificacao) {
+        $Historico | ConvertTo-Json -Depth 5 | Set-Content -Path $DbFile -Encoding UTF8
     }
 }
 

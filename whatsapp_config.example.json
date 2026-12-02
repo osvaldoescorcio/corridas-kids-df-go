@@ -1,0 +1,42 @@
+{
+  "ativo": true,
+  "provedor": "zapi_omni",
+  "url_site_publico": "https://osvaldoescorcio.github.io/corridas-kids-df-go/",
+  "zapi_omni": {
+    "channel_id": "SEU_CHANNEL_ID_DO_CANAL",
+    "secret_key": "SUA_SECRET_KEY_DA_CENTRAL_DO_DEV",
+    "base_url": "https://api.omni.z-api.io/v1"
+  },
+  "webhook": {
+    "url": "https://seu-n8n-ou-make.com/webhook/corridas-kids-whatsapp",
+    "metodo": "POST",
+    "header_auth_nome": "Authorization",
+    "header_auth_valor": "Bearer SEU_TOKEN_OPCIONAL"
+  },
+  "evolution": {
+    "base_url": "https://sua-evolution-api.com",
+    "instance": "corridas-kids",
+    "apikey": "SUA_EVOLUTION_API_KEY"
+  },
+  "zapi": {
+    "instance_id": "SEU_INSTANCE_ID",
+    "token": "SEU_TOKEN",
+    "client_token": "SEU_CLIENT_TOKEN"
+  },
+  "meta_cloud": {
+    "phone_number_id": "SEU_PHONE_NUMBER_ID",
+    "access_token": "SEU_META_ACCESS_TOKEN",
+    "api_version": "v21.0",
+    "usar_template": true,
+    "template_name": "nova_corrida_kids",
+    "template_language": "pt_BR"
+  },
+  "destinatarios": [
+    {
+      "nome": "Exemplo Pai/Mãe",
+      "telefone": "5561999990000",
+      "ativo": true,
+      "callmebot_apikey": "CHAVE_GRATUITA_CALLMEBOT"
+    }
+  ]
+}

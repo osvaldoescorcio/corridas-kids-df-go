@@ -16,5 +16,7 @@ Desktop.ini
 *.ps1
 *.bat
 git_auth.txt
+whatsapp_config.json
+notificacoes_whatsapp.log
 *.html_dump
 brutus_dump.html
