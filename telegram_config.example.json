@@ -1,0 +1,18 @@
+{
+  "ativo": true,
+  "bot_token": "123456789:AAExemploTokenDoBotFather",
+  "url_site_publico": "https://osvaldoescorcio.github.io/corridas-kids-df-go/",
+  "formato_pronto_whatsapp": true,
+  "destinatarios": [
+    {
+      "nome": "Osvaldo (Telegram Pessoal)",
+      "chat_id": "123456789",
+      "ativo": true
+    },
+    {
+      "nome": "Canal Corridas Kids DF & GO (opcional)",
+      "chat_id": "@corridas_kids_df_go",
+      "ativo": false
+    }
+  ]
+}

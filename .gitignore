@@ -18,5 +18,7 @@ Desktop.ini
 git_auth.txt
 whatsapp_config.json
 notificacoes_whatsapp.log
+telegram_config.json
+notificacoes_telegram.log
 *.html_dump
 brutus_dump.html

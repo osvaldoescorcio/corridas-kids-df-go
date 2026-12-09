@@ -19,9 +19,13 @@ $DbFile = Join-Path $BaseDir "registro_corridas_db.json"
 $ReportHtml = Join-Path $BaseDir "painel_corridas_kids.html"
 $IndexHtml = Join-Path $BaseDir "index.html"
 $NotificadorScript = Join-Path $BaseDir "notificador_whatsapp.ps1"
+$NotificadorTelegramScript = Join-Path $BaseDir "notificador_telegram.ps1"
 
 if (Test-Path $NotificadorScript) {
     . $NotificadorScript
+}
+if (Test-Path $NotificadorTelegramScript) {
+    . $NotificadorTelegramScript
 }
 
 if (-not (Test-Path $RegDir)) { New-Item -ItemType Directory -Force -Path $RegDir | Out-Null }
@@ -302,6 +306,7 @@ function Obter-PrecoWebKids($url, $plataforma) {
 # 2. MONITORAMENTO DE ALTERAÇÕES ATIVAS (PREÇO/LOTE, DATA, LOCAL) E SELO NOVO
 $EventosProcessados = @()
 $NovasCorridasParaNotificar = @()
+$NovasCorridasTelegram = @()
 
 foreach ($ev in $EventosAtivos) {
     $evId = $ev.Id
@@ -329,10 +334,13 @@ foreach ($ev in $EventosAtivos) {
             UltimaAlteracao = ""
             NotificadoWhatsApp = $false
             DataNotificacaoWhatsApp = ""
+            NotificadoTelegram = $false
+            DataNotificacaoTelegram = ""
             HistoricoPrecos = @( @{ Data = $hojeStr; Preco = $ev.PrecoLote } )
         }
         $NovasCorridasParaNotificar += $ev
-        Write-Host "[NOVA CORRIDA DETECTADA] $($ev.Nome) cadastrada hoje ($hojeStr) — agendada para alerta WhatsApp." -ForegroundColor Green
+        $NovasCorridasTelegram += $ev
+        Write-Host "[NOVA CORRIDA DETECTADA] $($ev.Nome) cadastrada hoje ($hojeStr) — agendada para alerta Push (Telegram/WhatsApp)." -ForegroundColor Green
     } else {
         # COMPARAÇÃO DE ALTERAÇÕES EM RELAÇÃO AO SNAPSHOT ANTERIOR
         $itemAnterior = $Historico[$evId]
@@ -340,6 +348,9 @@ foreach ($ev in $EventosAtivos) {
         # Reenvia alerta se uma corrida nova anterior ainda estiver pendente de notificação
         if ($itemAnterior.ContainsKey("NotificadoWhatsApp") -and $itemAnterior["NotificadoWhatsApp"] -eq $false) {
             $NovasCorridasParaNotificar += $ev
+        }
+        if ($itemAnterior.ContainsKey("NotificadoTelegram") -and $itemAnterior["NotificadoTelegram"] -eq $false) {
+            $NovasCorridasTelegram += $ev
         }
 
         # 1. Inicialização e Virada de Lote / Preço alterado
@@ -881,11 +892,24 @@ if (Test-Path $gitExe) {
     }
 }
 
-# Disparo automático de alertas Push via WhatsApp para corridas recém-publicadas
-# (Executado após o push para o site público já estar atualizado quando os pais clicarem no link)
+# Disparo automático de alertas Push (Telegram Oficial e/ou WhatsApp) para corridas recém-publicadas
+# (Executado após o push para o site público já estar atualizado quando clicarem no link)
+$alterouStatusNotificacao = $false
+
+if ($NovasCorridasTelegram.Count -gt 0 -and (Get-Command Enviar-AlertaTelegramNovaCorrida -ErrorAction SilentlyContinue)) {
+    Write-Host "`n[PUSH TELEGRAM] $($NovasCorridasTelegram.Count) nova(s) corrida(s) para notificar..." -ForegroundColor Cyan
+    foreach ($novaCorrida in $NovasCorridasTelegram) {
+        $resultadoTg = Enviar-AlertaTelegramNovaCorrida -Evento $novaCorrida -BaseDir $BaseDir
+        if ($resultadoTg.Sucesso) {
+            $Historico[$novaCorrida.Id]["NotificadoTelegram"] = $true
+            $Historico[$novaCorrida.Id]["DataNotificacaoTelegram"] = (Get-Date -Format "yyyy-MM-dd HH:mm:ss")
+            $alterouStatusNotificacao = $true
+        }
+    }
+}
+
 if ($NovasCorridasParaNotificar.Count -gt 0 -and (Get-Command Enviar-AlertaWhatsAppNovaCorrida -ErrorAction SilentlyContinue)) {
     Write-Host "`n[PUSH WHATSAPP] $($NovasCorridasParaNotificar.Count) nova(s) corrida(s) para notificar..." -ForegroundColor Cyan
-    $alterouStatusNotificacao = $false
     foreach ($novaCorrida in $NovasCorridasParaNotificar) {
         $resultadoPush = Enviar-AlertaWhatsAppNovaCorrida -Evento $novaCorrida -BaseDir $BaseDir
         if ($resultadoPush.Sucesso) {
@@ -894,9 +918,10 @@ if ($NovasCorridasParaNotificar.Count -gt 0 -and (Get-Command Enviar-AlertaWhats
             $alterouStatusNotificacao = $true
         }
     }
-    if ($alterouStatusNotificacao) {
-        $Historico | ConvertTo-Json -Depth 5 | Set-Content -Path $DbFile -Encoding UTF8
-    }
+}
+
+if ($alterouStatusNotificacao) {
+    $Historico | ConvertTo-Json -Depth 5 | Set-Content -Path $DbFile -Encoding UTF8
 }
 
 # Abre automaticamente o painel no navegador padrão
