@@ -1,18 +1,18 @@
 ﻿{
     "df_live_42k_2027":  {
                              "DataDownload":  "",
+                             "Data":  "31/07/2027",
+                             "Local":  "Esplanada dos Ministérios (Ref. Catedral Metropolitana)",
+                             "PrecoLote":  "Lote Promocional em breve",
+                             "Arquivo":  "Regulamento_LIVE_42K_Brasilia_2027_DF.pdf",
                              "HistoricoPrecos":  [
                                                      {
                                                          "Preco":  "Lote Promocional em breve",
                                                          "Data":  "2026-12-10"
                                                      }
                                                  ],
-                             "Data":  "31/07/2027",
-                             "Local":  "Esplanada dos Ministérios (Ref. Catedral Metropolitana)",
-                             "PrecoLote":  "Lote Promocional em breve",
-                             "UltimaAlteracao":  "2026-12-10",
                              "DataDescoberta":  "2026-11-28",
-                             "Arquivo":  "Regulamento_LIVE_42K_Brasilia_2027_DF.pdf",
+                             "UltimaAlteracao":  "2026-12-10",
                              "Nome":  "LIVE! 42K 2027 - Brasília"
                          },
     "df_maratona_brasilia_2027":  {
