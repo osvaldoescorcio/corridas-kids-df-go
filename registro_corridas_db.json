@@ -3,16 +3,20 @@
                              "DataDownload":  "",
                              "Data":  "31/07/2027",
                              "Local":  "Esplanada dos Ministérios (Ref. Catedral Metropolitana)",
-                             "PrecoLote":  "Lote Promocional em breve",
-                             "Arquivo":  "Regulamento_LIVE_42K_Brasilia_2027_DF.pdf",
+                             "PrecoLote":  "Lote Atual Kids: R$ 85",
+                             "UltimaAlteracao":  "2026-12-13",
                              "HistoricoPrecos":  [
                                                      {
                                                          "Preco":  "Lote Promocional em breve",
                                                          "Data":  "2026-12-10"
+                                                     },
+                                                     {
+                                                         "Preco":  "Lote Atual Kids: R$ 85",
+                                                         "Data":  "2026-12-13"
                                                      }
                                                  ],
                              "DataDescoberta":  "2026-11-28",
-                             "UltimaAlteracao":  "2026-12-10",
+                             "Arquivo":  "Regulamento_LIVE_42K_Brasilia_2027_DF.pdf",
                              "Nome":  "LIVE! 42K 2027 - Brasília"
                          },
     "df_maratona_brasilia_2027":  {
@@ -45,9 +49,16 @@
                                 },
     "df_brutus_race_selva_2027":  {
                                       "DataDownload":  "",
+                                      "HistoricoPrecos":  [
+                                                              {
+                                                                  "Preco":  "Lote Atual: R$ 132,00",
+                                                                  "Data":  "2026-12-13"
+                                                              }
+                                                          ],
                                       "Data":  "28/02/2027",
                                       "Local":  "Brasília - DF (Área Verde / Parque designado)",
-                                      "PrecoLote":  "Lote Atual: R$ 120,00",
+                                      "PrecoLote":  "Lote Atual: R$ 132,00",
+                                      "UltimaAlteracao":  "2026-12-13",
                                       "DataDescoberta":  "2026-11-28",
                                       "Arquivo":  "Regulamento_Brutus_Race_Selva_2027_DF.pdf",
                                       "Nome":  "Brutus Race - Etapa Selva 2027 Brasília"

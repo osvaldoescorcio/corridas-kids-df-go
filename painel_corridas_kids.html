@@ -279,7 +279,7 @@
 
   <div class="stats-grid">
     <div class="stat-card">
-      <div class="stat-num">10</div>
+      <div class="stat-num">9</div>
       <div class="stat-label">Corridas Ativas</div>
     </div>
     <div class="stat-card">
@@ -287,11 +287,11 @@
       <div class="stat-label">Distrito Federal (DF)</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num" style="color: #4ade80;">3</div>
+      <div class="stat-num" style="color: #4ade80;">2</div>
       <div class="stat-label">Goiás (GO)</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num" style="color: #f87171;">10</div>
+      <div class="stat-num" style="color: #f87171;">9</div>
       <div class="stat-label">Regulamentos em PDF (100%)</div>
     </div>
   </div>
@@ -378,7 +378,7 @@
               </div>
             </td>
             <td><div class="date-badge">28/02/2027</div><div class="time-badge">07h30 (Kids) | 08h00 (PRO)</div></td>
-            <td><span class="price-badge">Lote Atual: R$ 120,00</span></td>
+            <td><span class="price-badge">Lote Atual: R$ 132,00</span></td>
             <td><span class="city-badge badge-df">Brasília - DF</span></td>
             <td>Brasília - DF (Área Verde / Parque designado)</td>
             <td><div class="dist-box">Categoria Atleta Kids: 1.000m (1 km) + 10 obstáculos</div></td>
@@ -416,7 +416,7 @@
               </div>
             </td>
             <td><div class="date-badge">31/07/2027</div><div class="time-badge">Manhã (Kids em 31/07)</div></td>
-            <td><span class="price-badge price-soon">Lote Promocional em breve</span></td>
+            <td><span class="price-badge">Lote Atual Kids: R$ 85</span></td>
             <td><span class="city-badge badge-df">Brasília - DF</span></td>
             <td>Esplanada dos Ministérios (Ref. Catedral Metropolitana)</td>
             <td><div class="dist-box">Categoria Kids inclusa no dia 31/07</div></td>
@@ -471,25 +471,6 @@
         <tbody>          <tr>
             <td>
               <div class="race-title-box">
-                <span class="race-name">9ª Corrida Desafio do Lago Night Run</span>
-                
-              </div>
-            </td>
-            <td><div class="date-badge">12/12/2026</div><div class="time-badge">19h00 (Geral)</div></td>
-            <td><span class="price-badge price-free">Gratuito (Vagas Limitadas)</span></td>
-            <td><span class="city-badge badge-go">Cidade Ocidental - GO</span></td>
-            <td>Orla do Lago Jacob</td>
-            <td><div class="dist-box">Corrida das Crianças (inscrições presenciais)</div></td>
-            <td><div class="prize-box prize-trophy">🏅 Medalha personalizada de participação para todas as crianças (sem troféu)</div></td>
-            <td>
-              <div class="action-col">
-                <a class="btn btn-primary" href="https://centraldacorrida.com.br/evento/9corridadesafiodolago" target="_blank">🔗 Inscrição</a>
-                <a class='btn btn-pdf' href='regulamentos/Regulamento_Desafio_do_Lago_Night_Run_2026_GO.pdf' target='_blank'>📄 Baixar PDF</a>
-              </div>
-            </td>
-          </tr>          <tr>
-            <td>
-              <div class="race-title-box">
                 <span class="race-name">1ª Corrida de Reis de Trindade</span>
                 
               </div>
@@ -535,5 +516,37 @@
     <p>Atualizado automaticamente todos os dias às 07:00 AM • Hospedado com GitHub Pages</p>
   </footer>
 </div>
+<script>
+(function() {
+  var hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  var secoes = document.querySelectorAll('.state-section');
+  var totalAtivas = 0, totalDf = 0, totalGo = 0;
+  secoes.forEach(function(sec, idx) {
+    var linhas = sec.querySelectorAll('tbody tr');
+    var visiveis = 0;
+    linhas.forEach(function(tr) {
+      var db = tr.querySelector('.date-badge');
+      if (!db) { visiveis++; return; }
+      var m = db.textContent.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+      if (m) {
+        var dt = new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+        if (dt < hoje) { tr.style.display = 'none'; return; }
+      }
+      visiveis++;
+    });
+    totalAtivas += visiveis;
+    if (idx === 0) totalDf = visiveis;
+    if (idx === 1) totalGo = visiveis;
+  });
+  var nums = document.querySelectorAll('.stat-num');
+  if (nums.length >= 4) {
+    nums[0].textContent = totalAtivas;
+    nums[1].textContent = totalDf;
+    nums[2].textContent = totalGo;
+    nums[3].textContent = totalAtivas;
+  }
+})();
+</script>
 </body>
 </html>
