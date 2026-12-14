@@ -1,10 +1,10 @@
 ﻿{
     "df_live_42k_2027":  {
                              "DataDownload":  "",
-                             "Data":  "31/07/2027",
                              "Local":  "Esplanada dos Ministérios (Ref. Catedral Metropolitana)",
-                             "PrecoLote":  "Lote Atual Kids: R$ 85",
                              "UltimaAlteracao":  "2026-12-13",
+                             "Data":  "31/07/2027",
+                             "PrecoLote":  "Lote Atual Kids: R$ 85",
                              "HistoricoPrecos":  [
                                                      {
                                                          "Preco":  "Lote Promocional em breve",
@@ -49,18 +49,18 @@
                                 },
     "df_brutus_race_selva_2027":  {
                                       "DataDownload":  "",
+                                      "Data":  "28/02/2027",
+                                      "Local":  "Brasília - DF (Área Verde / Parque designado)",
+                                      "PrecoLote":  "Lote Atual: R$ 132,00",
+                                      "Arquivo":  "Regulamento_Brutus_Race_Selva_2027_DF.pdf",
                                       "HistoricoPrecos":  [
                                                               {
                                                                   "Preco":  "Lote Atual: R$ 132,00",
                                                                   "Data":  "2026-12-13"
                                                               }
                                                           ],
-                                      "Data":  "28/02/2027",
-                                      "Local":  "Brasília - DF (Área Verde / Parque designado)",
-                                      "PrecoLote":  "Lote Atual: R$ 132,00",
-                                      "UltimaAlteracao":  "2026-12-13",
                                       "DataDescoberta":  "2026-11-28",
-                                      "Arquivo":  "Regulamento_Brutus_Race_Selva_2027_DF.pdf",
+                                      "UltimaAlteracao":  "2026-12-13",
                                       "Nome":  "Brutus Race - Etapa Selva 2027 Brasília"
                                   },
     "go_reis_trindade_2027":  {
