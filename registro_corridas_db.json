@@ -2,9 +2,9 @@
     "df_live_42k_2027":  {
                              "DataDownload":  "",
                              "Local":  "Esplanada dos Ministérios (Ref. Catedral Metropolitana)",
-                             "UltimaAlteracao":  "2026-12-13",
+                             "UltimaAlteracao":  "2026-12-15",
                              "Data":  "31/07/2027",
-                             "PrecoLote":  "Lote Atual Kids: R$ 85",
+                             "PrecoLote":  "Lote Promocional em breve",
                              "HistoricoPrecos":  [
                                                      {
                                                          "Preco":  "Lote Promocional em breve",
@@ -13,6 +13,10 @@
                                                      {
                                                          "Preco":  "Lote Atual Kids: R$ 85",
                                                          "Data":  "2026-12-13"
+                                                     },
+                                                     {
+                                                         "Preco":  "Lote Promocional em breve",
+                                                         "Data":  "2026-12-15"
                                                      }
                                                  ],
                              "DataDescoberta":  "2026-11-28",
@@ -51,16 +55,20 @@
                                       "DataDownload":  "",
                                       "Data":  "28/02/2027",
                                       "Local":  "Brasília - DF (Área Verde / Parque designado)",
-                                      "PrecoLote":  "Lote Atual: R$ 132,00",
-                                      "Arquivo":  "Regulamento_Brutus_Race_Selva_2027_DF.pdf",
+                                      "PrecoLote":  "Lote Atual: R$ 120,00",
+                                      "UltimaAlteracao":  "2026-12-15",
                                       "HistoricoPrecos":  [
                                                               {
                                                                   "Preco":  "Lote Atual: R$ 132,00",
                                                                   "Data":  "2026-12-13"
+                                                              },
+                                                              {
+                                                                  "Preco":  "Lote Atual: R$ 120,00",
+                                                                  "Data":  "2026-12-15"
                                                               }
                                                           ],
                                       "DataDescoberta":  "2026-11-28",
-                                      "UltimaAlteracao":  "2026-12-13",
+                                      "Arquivo":  "Regulamento_Brutus_Race_Selva_2027_DF.pdf",
                                       "Nome":  "Brutus Race - Etapa Selva 2027 Brasília"
                                   },
     "go_reis_trindade_2027":  {
