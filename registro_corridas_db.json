@@ -2,9 +2,9 @@
     "df_live_42k_2027":  {
                              "DataDownload":  "",
                              "Local":  "Esplanada dos Ministérios (Ref. Catedral Metropolitana)",
-                             "UltimaAlteracao":  "2026-12-15",
+                             "UltimaAlteracao":  "2026-12-16",
                              "Data":  "31/07/2027",
-                             "PrecoLote":  "Lote Promocional em breve",
+                             "PrecoLote":  "Lote Atual Kids: R$ 85",
                              "HistoricoPrecos":  [
                                                      {
                                                          "Preco":  "Lote Promocional em breve",
@@ -17,6 +17,10 @@
                                                      {
                                                          "Preco":  "Lote Promocional em breve",
                                                          "Data":  "2026-12-15"
+                                                     },
+                                                     {
+                                                         "Preco":  "Lote Atual Kids: R$ 85",
+                                                         "Data":  "2026-12-16"
                                                      }
                                                  ],
                              "DataDescoberta":  "2026-11-28",
@@ -53,10 +57,10 @@
                                 },
     "df_brutus_race_selva_2027":  {
                                       "DataDownload":  "",
-                                      "Data":  "28/02/2027",
                                       "Local":  "Brasília - DF (Área Verde / Parque designado)",
-                                      "PrecoLote":  "Lote Atual: R$ 120,00",
-                                      "UltimaAlteracao":  "2026-12-15",
+                                      "UltimaAlteracao":  "2026-12-16",
+                                      "Data":  "28/02/2027",
+                                      "PrecoLote":  "Lote Atual: R$ 132,00",
                                       "HistoricoPrecos":  [
                                                               {
                                                                   "Preco":  "Lote Atual: R$ 132,00",
@@ -65,6 +69,10 @@
                                                               {
                                                                   "Preco":  "Lote Atual: R$ 120,00",
                                                                   "Data":  "2026-12-15"
+                                                              },
+                                                              {
+                                                                  "Preco":  "Lote Atual: R$ 132,00",
+                                                                  "Data":  "2026-12-16"
                                                               }
                                                           ],
                                       "DataDescoberta":  "2026-11-28",
