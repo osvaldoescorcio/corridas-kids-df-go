@@ -1,70 +1,10 @@
 ﻿{
-    "df_live_42k_2027":  {
-                             "DataDownload":  "",
-                             "Local":  "Esplanada dos Ministérios (Ref. Catedral Metropolitana)",
-                             "UltimaAlteracao":  "2026-12-17",
-                             "Data":  "31/07/2027",
-                             "PrecoLote":  "Lote Promocional em breve",
-                             "HistoricoPrecos":  [
-                                                     {
-                                                         "Preco":  "Lote Promocional em breve",
-                                                         "Data":  "2026-12-10"
-                                                     },
-                                                     {
-                                                         "Preco":  "Lote Atual Kids: R$ 85",
-                                                         "Data":  "2026-12-13"
-                                                     },
-                                                     {
-                                                         "Preco":  "Lote Promocional em breve",
-                                                         "Data":  "2026-12-15"
-                                                     },
-                                                     {
-                                                         "Preco":  "Lote Atual Kids: R$ 85",
-                                                         "Data":  "2026-12-16"
-                                                     },
-                                                     {
-                                                         "Preco":  "Lote Promocional em breve",
-                                                         "Data":  "2026-12-17"
-                                                     }
-                                                 ],
-                             "DataDescoberta":  "2026-11-28",
-                             "Arquivo":  "Regulamento_LIVE_42K_Brasilia_2027_DF.pdf",
-                             "Nome":  "LIVE! 42K 2027 - Brasília"
-                         },
-    "df_maratona_brasilia_2027":  {
-                                      "DataDownload":  "2026-11-28 11:51:31",
-                                      "Local":  "Esplanada dos Ministérios, Brasília/DF",
-                                      "TamanhoBytes":  284985,
-                                      "Data":  "21/04/2027",
-                                      "PrecoLote":  "1º Lote Kids: R$ 70,00",
-                                      "DataDescoberta":  "2026-11-28",
-                                      "Arquivo":  "Regulamento_Maratona_Brasilia_2027_DF.pdf",
-                                      "Nome":  "Maratona Brasília 2027"
-                                  },
-    "df_liverun_brasilia_2026":  {
-                                     "DataDownload":  "",
-                                     "Data":  "13/12/2026",
-                                     "Local":  "Praça do Buriti / Esplanada dos Ministérios",
-                                     "PrecoLote":  "Kit Kids R$ 70,00 (Lote Atual)",
-                                     "DataDescoberta":  "2026-11-28",
-                                     "Arquivo":  "Regulamento_LIVE_RUN_XP_Brasilia_2026_DF.pdf",
-                                     "Nome":  "LIVE! RUN XP - Brasília 2026"
-                                 },
-    "go_desafio_do_lago_2026":  {
-                                    "DataDownload":  "",
-                                    "Data":  "12/12/2026",
-                                    "Local":  "Orla do Lago Jacob",
-                                    "PrecoLote":  "Gratuito (Vagas Limitadas)",
-                                    "DataDescoberta":  "2026-11-28",
-                                    "Arquivo":  "Regulamento_Desafio_do_Lago_Night_Run_2026_GO.pdf",
-                                    "Nome":  "9ª Corrida Desafio do Lago Night Run"
-                                },
     "df_brutus_race_selva_2027":  {
                                       "DataDownload":  "",
                                       "Local":  "Brasília - DF (Área Verde / Parque designado)",
                                       "UltimaAlteracao":  "2026-12-17",
                                       "Data":  "28/02/2027",
-                                      "PrecoLote":  "Lote Atual: R$ 120,00",
+                                      "PrecoLote":  "Lote Atual: R$ 132,00",
                                       "HistoricoPrecos":  [
                                                               {
                                                                   "Preco":  "Lote Atual: R$ 132,00",
@@ -81,30 +21,26 @@
                                                               {
                                                                   "Preco":  "Lote Atual: R$ 120,00",
                                                                   "Data":  "2026-12-17"
+                                                              },
+                                                              {
+                                                                  "Preco":  "Lote Atual: R$ 132,00",
+                                                                  "Data":  "2026-12-17"
                                                               }
                                                           ],
                                       "DataDescoberta":  "2026-11-28",
                                       "Arquivo":  "Regulamento_Brutus_Race_Selva_2027_DF.pdf",
                                       "Nome":  "Brutus Race - Etapa Selva 2027 Brasília"
                                   },
-    "go_reis_trindade_2027":  {
-                                  "DataDownload":  "",
-                                  "Data":  "23/01/2027",
-                                  "Local":  "Rua Flamboiã, Qd 20, Lt 4 – Setor Dona Íris 2",
-                                  "PrecoLote":  "1º Lote: R$ 40,00",
-                                  "DataDescoberta":  "2026-11-28",
-                                  "Arquivo":  "Regulamento_1_Corrida_de_Reis_Trindade_2027_GO.pdf",
-                                  "Nome":  "1ª Corrida de Reis de Trindade"
-                              },
-    "go_rota040_2ed_2026":  {
-                                "DataDownload":  "",
-                                "Data":  "05/12/2026",
-                                "Local":  "Parque Tamanduá",
-                                "PrecoLote":  "A partir de R$ 55,00",
-                                "DataDescoberta":  "2026-11-28",
-                                "Arquivo":  "Regulamento_Rota040_2_Edicao_2026_GO.pdf",
-                                "Nome":  "Rota040 - 2ª Edição"
-                            },
+    "df_maratona_brasilia_2027":  {
+                                      "DataDownload":  "2026-11-28 11:51:31",
+                                      "Local":  "Esplanada dos Ministérios, Brasília/DF",
+                                      "TamanhoBytes":  284985,
+                                      "Data":  "21/04/2027",
+                                      "PrecoLote":  "1º Lote Kids: R$ 70,00",
+                                      "DataDescoberta":  "2026-11-28",
+                                      "Arquivo":  "Regulamento_Maratona_Brasilia_2027_DF.pdf",
+                                      "Nome":  "Maratona Brasília 2027"
+                                  },
     "df_nacao_torcedora_2026":  {
                                     "DataDownload":  "2026-11-28 11:51:30",
                                     "Local":  "Estacionamento 6 do Parque da Cidade (Plano Piloto)",
@@ -114,6 +50,44 @@
                                     "DataDescoberta":  "2026-11-28",
                                     "Arquivo":  "Regulamento_Nacao_Torcedora_2026_DF.pdf",
                                     "Nome":  "Nação Torcedora 2026"
+                                },
+    "df_corrida_pf_2027":  {
+                               "HistoricoPrecos":  [
+                                                       {
+                                                           "Preco":  "1º Lote Kids: R$ 99,00 (2º R$ 109 • 3º R$ 119)",
+                                                           "Data":  "2026-12-17"
+                                                       }
+                                                   ],
+                               "Data":  "20/06/2027",
+                               "UltimaAlteracao":  "",
+                               "DataDescoberta":  "2026-12-17",
+                               "DataNotificacaoWhatsApp":  "",
+                               "Horario":  "10h00 (Kids) | 06h30 (21k) / 07h00 (5k/10k)",
+                               "Arquivo":  "Regulamento_3_Corrida_Policia_Federal_2027_DF.pdf",
+                               "NotificadoTelegram":  false,
+                               "PrecoLote":  "1º Lote Kids: R$ 99,00 (2º R$ 109 • 3º R$ 119)",
+                               "Nome":  "3ª Corrida da Polícia Federal – Brasília 2027 (Pequeno Federal)",
+                               "NotificadoWhatsApp":  false,
+                               "DataNotificacaoTelegram":  "",
+                               "Local":  "Esplanada dos Ministérios – Brasília/DF"
+                           },
+    "go_rota040_2ed_2026":  {
+                                "DataDownload":  "",
+                                "Data":  "05/12/2026",
+                                "Local":  "Parque Tamanduá",
+                                "PrecoLote":  "A partir de R$ 55,00",
+                                "DataDescoberta":  "2026-11-28",
+                                "Arquivo":  "Regulamento_Rota040_2_Edicao_2026_GO.pdf",
+                                "Nome":  "Rota040 - 2ª Edição"
+                            },
+    "go_desafio_do_lago_2026":  {
+                                    "DataDownload":  "",
+                                    "Data":  "12/12/2026",
+                                    "Local":  "Orla do Lago Jacob",
+                                    "PrecoLote":  "Gratuito (Vagas Limitadas)",
+                                    "DataDescoberta":  "2026-11-28",
+                                    "Arquivo":  "Regulamento_Desafio_do_Lago_Night_Run_2026_GO.pdf",
+                                    "Nome":  "9ª Corrida Desafio do Lago Night Run"
                                 },
     "go_happy_birthday_run_2027":  {
                                        "DataDownload":  "2026-11-28 11:51:31",
@@ -135,6 +109,24 @@
                                     "Arquivo":  "Regulamento_Maratona_Monumental_Kids_2027_DF.pdf",
                                     "Nome":  "Maratona Monumental 2027 (Monumental Kids Run)"
                                 },
+    "go_reis_trindade_2027":  {
+                                  "DataDownload":  "",
+                                  "Data":  "23/01/2027",
+                                  "Local":  "Rua Flamboiã, Qd 20, Lt 4 – Setor Dona Íris 2",
+                                  "PrecoLote":  "1º Lote: R$ 40,00",
+                                  "DataDescoberta":  "2026-11-28",
+                                  "Arquivo":  "Regulamento_1_Corrida_de_Reis_Trindade_2027_GO.pdf",
+                                  "Nome":  "1ª Corrida de Reis de Trindade"
+                              },
+    "df_liverun_brasilia_2026":  {
+                                     "DataDownload":  "",
+                                     "Data":  "13/12/2026",
+                                     "Local":  "Praça do Buriti / Esplanada dos Ministérios",
+                                     "PrecoLote":  "Kit Kids R$ 70,00 (Lote Atual)",
+                                     "DataDescoberta":  "2026-11-28",
+                                     "Arquivo":  "Regulamento_LIVE_RUN_XP_Brasilia_2026_DF.pdf",
+                                     "Nome":  "LIVE! RUN XP - Brasília 2026"
+                                 },
     "df_festa_do_corredor_2027":  {
                                       "DataDownload":  "",
                                       "Data":  "16/01/2027",
@@ -143,5 +135,41 @@
                                       "DataDescoberta":  "2026-11-28",
                                       "Arquivo":  "Regulamento_28_Festa_do_Corredor_2027_DF.pdf",
                                       "Nome":  "28ª Festa do Corredor"
-                                  }
+                                  },
+    "df_live_42k_2027":  {
+                             "DataDownload":  "",
+                             "Local":  "Esplanada dos Ministérios (Ref. Catedral Metropolitana)",
+                             "UltimaAlteracao":  "2026-12-17",
+                             "Data":  "31/07/2027",
+                             "PrecoLote":  "Lote Atual Kids: R$ 85",
+                             "HistoricoPrecos":  [
+                                                     {
+                                                         "Preco":  "Lote Promocional em breve",
+                                                         "Data":  "2026-12-10"
+                                                     },
+                                                     {
+                                                         "Preco":  "Lote Atual Kids: R$ 85",
+                                                         "Data":  "2026-12-13"
+                                                     },
+                                                     {
+                                                         "Preco":  "Lote Promocional em breve",
+                                                         "Data":  "2026-12-15"
+                                                     },
+                                                     {
+                                                         "Preco":  "Lote Atual Kids: R$ 85",
+                                                         "Data":  "2026-12-16"
+                                                     },
+                                                     {
+                                                         "Preco":  "Lote Promocional em breve",
+                                                         "Data":  "2026-12-17"
+                                                     },
+                                                     {
+                                                         "Preco":  "Lote Atual Kids: R$ 85",
+                                                         "Data":  "2026-12-17"
+                                                     }
+                                                 ],
+                             "DataDescoberta":  "2026-11-28",
+                             "Arquivo":  "Regulamento_LIVE_42K_Brasilia_2027_DF.pdf",
+                             "Nome":  "LIVE! 42K 2027 - Brasília"
+                         }
 }
