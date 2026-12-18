@@ -52,24 +52,24 @@
                                     "Nome":  "Nação Torcedora 2026"
                                 },
     "df_corrida_pf_2027":  {
+                               "NotificadoTelegram":  true,
+                               "DataNotificacaoWhatsApp":  "",
+                               "DataDescoberta":  "2026-12-17",
+                               "NotificadoWhatsApp":  false,
                                "HistoricoPrecos":  [
                                                        {
                                                            "Preco":  "1º Lote Kids: R$ 99,00 (2º R$ 109 • 3º R$ 119)",
                                                            "Data":  "2026-12-17"
                                                        }
                                                    ],
+                               "DataNotificacaoTelegram":  "2026-12-17 07:44:54",
+                               "Arquivo":  "Regulamento_3_Corrida_Policia_Federal_2027_DF.pdf",
                                "Data":  "20/06/2027",
                                "UltimaAlteracao":  "",
-                               "DataDescoberta":  "2026-12-17",
-                               "DataNotificacaoWhatsApp":  "",
+                               "Local":  "Esplanada dos Ministérios – Brasília/DF",
                                "Horario":  "10h00 (Kids) | 06h30 (21k) / 07h00 (5k/10k)",
-                               "Arquivo":  "Regulamento_3_Corrida_Policia_Federal_2027_DF.pdf",
-                               "NotificadoTelegram":  false,
-                               "PrecoLote":  "1º Lote Kids: R$ 99,00 (2º R$ 109 • 3º R$ 119)",
                                "Nome":  "3ª Corrida da Polícia Federal – Brasília 2027 (Pequeno Federal)",
-                               "NotificadoWhatsApp":  false,
-                               "DataNotificacaoTelegram":  "",
-                               "Local":  "Esplanada dos Ministérios – Brasília/DF"
+                               "PrecoLote":  "1º Lote Kids: R$ 99,00 (2º R$ 109 • 3º R$ 119)"
                            },
     "go_rota040_2ed_2026":  {
                                 "DataDownload":  "",
