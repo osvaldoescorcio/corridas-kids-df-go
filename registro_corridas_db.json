@@ -53,9 +53,8 @@
                                 },
     "df_corrida_pf_2027":  {
                                "NotificadoTelegram":  true,
-                               "DataNotificacaoWhatsApp":  "",
                                "DataDescoberta":  "2026-12-17",
-                               "NotificadoWhatsApp":  false,
+                               "DataNotificacaoWhatsApp":  "",
                                "HistoricoPrecos":  [
                                                        {
                                                            "Preco":  "1º Lote Kids: R$ 99,00 (2º R$ 109 • 3º R$ 119)",
@@ -63,13 +62,14 @@
                                                        }
                                                    ],
                                "DataNotificacaoTelegram":  "2026-12-17 07:44:54",
+                               "NotificadoWhatsApp":  false,
+                               "PrecoLote":  "1º Lote Kids: R$ 99,00 (2º R$ 109 • 3º R$ 119)",
                                "Arquivo":  "Regulamento_3_Corrida_Policia_Federal_2027_DF.pdf",
-                               "Data":  "20/06/2027",
                                "UltimaAlteracao":  "",
                                "Local":  "Esplanada dos Ministérios – Brasília/DF",
                                "Horario":  "10h00 (Kids) | 06h30 (21k) / 07h00 (5k/10k)",
                                "Nome":  "3ª Corrida da Polícia Federal – Brasília 2027 (Pequeno Federal)",
-                               "PrecoLote":  "1º Lote Kids: R$ 99,00 (2º R$ 109 • 3º R$ 119)"
+                               "Data":  "20/06/2027"
                            },
     "go_rota040_2ed_2026":  {
                                 "DataDownload":  "",
