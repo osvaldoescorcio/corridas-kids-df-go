@@ -91,13 +91,13 @@
                                                    ],
                                "DataNotificacaoTelegram":  "2026-12-17 07:44:54",
                                "NotificadoWhatsApp":  false,
+                               "PrecoLote":  "Lote Atual Kids: R$ 109,00 (até 31/12)",
                                "Arquivo":  "Regulamento_3_Corrida_Policia_Federal_2027_DF.pdf",
-                               "Data":  "20/06/2027",
                                "UltimaAlteracao":  "2026-12-27",
                                "Local":  "Esplanada dos Ministérios – Brasília/DF",
                                "Horario":  "10h00 (Kids) | 06h30 (21k) / 07h00 (5k/10k)",
                                "Nome":  "3ª Corrida da Polícia Federal – Brasília 2027 (Pequeno Federal)",
-                               "PrecoLote":  "Lote Atual Kids: R$ 109,00 (até 31/12)"
+                               "Data":  "20/06/2027"
                            },
     "go_rota040_2ed_2026":  {
                                 "DataDownload":  "",
@@ -160,7 +160,7 @@
                                       "Data":  "16/01/2027",
                                       "Local":  "Estacionamento 7 do Parque da Cidade D. Sarah Kubitschek",
                                       "PrecoLote":  "Lote Atual Kids: R$ 100,00 (até 13/01)",
-                                      "Arquivo":  "Regulamento_28_Festa_do_Corredor_2027_DF.pdf",
+                                      "UltimaAlteracao":  "2026-12-27",
                                       "HistoricoPrecos":  [
                                                               {
                                                                   "Preco":  "Lote Atual Kids: R$ 100,00 (até 13/01)",
@@ -168,7 +168,7 @@
                                                               }
                                                           ],
                                       "DataDescoberta":  "2026-11-28",
-                                      "UltimaAlteracao":  "2026-12-27",
+                                      "Arquivo":  "Regulamento_28_Festa_do_Corredor_2027_DF.pdf",
                                       "Nome":  "28ª Festa do Corredor"
                                   },
     "df_live_42k_2027":  {
