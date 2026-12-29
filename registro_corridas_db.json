@@ -2,9 +2,9 @@
     "df_brutus_race_selva_2027":  {
                                       "DataDownload":  "",
                                       "Local":  "Brasília - DF (Área Verde / Parque designado)",
-                                      "UltimaAlteracao":  "2026-12-28",
+                                      "UltimaAlteracao":  "2026-12-29",
                                       "Data":  "28/02/2027",
-                                      "PrecoLote":  "Lote Atual: R$ 120,00",
+                                      "PrecoLote":  "Lote Atual: R$ 132,00",
                                       "HistoricoPrecos":  [
                                                               {
                                                                   "Preco":  "Lote Atual: R$ 132,00",
@@ -61,6 +61,10 @@
                                                               {
                                                                   "Preco":  "Lote Atual: R$ 120,00",
                                                                   "Data":  "2026-12-28"
+                                                              },
+                                                              {
+                                                                  "Preco":  "Lote Atual: R$ 132,00",
+                                                                  "Data":  "2026-12-29"
                                                               }
                                                           ],
                                       "DataDescoberta":  "2026-11-28",
@@ -111,17 +115,21 @@
                                                        {
                                                            "Preco":  "1º Lote Kids: R$ 99,00 (2º R$ 109 • 3º R$ 119)",
                                                            "Data":  "2026-12-28"
+                                                       },
+                                                       {
+                                                           "Preco":  "Lote Atual Kids: R$ 109,00 (até 31/12)",
+                                                           "Data":  "2026-12-29"
                                                        }
                                                    ],
                                "DataNotificacaoTelegram":  "2026-12-17 07:44:54",
                                "NotificadoWhatsApp":  false,
-                               "PrecoLote":  "1º Lote Kids: R$ 99,00 (2º R$ 109 • 3º R$ 119)",
                                "Arquivo":  "Regulamento_3_Corrida_Policia_Federal_2027_DF.pdf",
-                               "UltimaAlteracao":  "2026-12-28",
+                               "Data":  "20/06/2027",
+                               "UltimaAlteracao":  "2026-12-29",
                                "Local":  "Esplanada dos Ministérios – Brasília/DF",
                                "Horario":  "10h00 (Kids) | 06h30 (21k) / 07h00 (5k/10k)",
                                "Nome":  "3ª Corrida da Polícia Federal – Brasília 2027 (Pequeno Federal)",
-                               "Data":  "20/06/2027"
+                               "PrecoLote":  "Lote Atual Kids: R$ 109,00 (até 31/12)"
                            },
     "go_rota040_2ed_2026":  {
                                 "DataDownload":  "",
@@ -198,9 +206,9 @@
     "df_live_42k_2027":  {
                              "DataDownload":  "",
                              "Local":  "Esplanada dos Ministérios (Ref. Catedral Metropolitana)",
-                             "UltimaAlteracao":  "2026-12-28",
+                             "UltimaAlteracao":  "2026-12-29",
                              "Data":  "31/07/2027",
-                             "PrecoLote":  "Lote Promocional em breve",
+                             "PrecoLote":  "Lote Atual Kids: R$ 85",
                              "HistoricoPrecos":  [
                                                      {
                                                          "Preco":  "Lote Promocional em breve",
@@ -261,6 +269,10 @@
                                                      {
                                                          "Preco":  "Lote Promocional em breve",
                                                          "Data":  "2026-12-28"
+                                                     },
+                                                     {
+                                                         "Preco":  "Lote Atual Kids: R$ 85",
+                                                         "Data":  "2026-12-29"
                                                      }
                                                  ],
                              "DataDescoberta":  "2026-11-28",
